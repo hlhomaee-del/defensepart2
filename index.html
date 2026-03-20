@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Mechanisms NCLEX Mastery Lab — Part 2 | Hilary Homaii</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf8f5;--cream2:#f4f0ea;--cream3:#ece7df;--white:#fff;
+  --navy:#1e2d4e;--navy2:#2a3d61;
+  --ink:#2c2c3a;--ink2:#4a4a5e;--ink3:#7a7a8c;--ink4:#a8a8b8;
+  --blue:#3b6fd4;--blue-l:#e8eef9;--blue-m:#b8cdf0;
+  --green:#2d9e6b;--green-l:#e6f7f0;--green-m:#a3dfc3;
+  --amber:#d97706;--amber-l:#fef3e2;--amber-m:#fcd89a;
+  --coral:#e05c3a;--coral-l:#fdf0ec;--coral-m:#f4b9a8;
+  --purple:#7c3aed;--purple-l:#f0ecfd;--purple-m:#c4b0f5;
+  --rose:#be185d;--rose-l:#fdf0f6;--rose-m:#f5b8d8;
+  --teal:#0d9488;--teal-l:#e6f7f6;--teal-m:#99dbd7;
+  --r:12px;--rs:8px;--rl:18px;--rxl:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+::selection{background:var(--blue-m);color:var(--navy);}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--cream3);}
+::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:3px;}
+
+/* ─── HEADER ─── */
+.app-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a3560 100%);color:white;padding:20px 24px 0;position:sticky;top:0;z-index:300;box-shadow:0 4px 24px rgba(30,45,78,.35);}
+.header-top{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.brand{flex:1;min-width:200px;}
+.brand-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:3px;}
+.brand-title{font-family:'Playfair Display',serif;font-size:clamp(15px,2.2vw,20px);font-weight:800;color:white;line-height:1.25;}
+.brand-title span{background:linear-gradient(90deg,#fcd89a,#f5b8d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand-part{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;font-style:italic;}
+.credit-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--rs);padding:9px 14px;text-align:right;flex-shrink:0;}
+.credit-by{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;}
+.credit-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:white;}
+.credit-role{font-size:9px;color:rgba(255,255,255,.55);margin-top:1px;}
+.score-chips{display:flex;gap:8px;align-items:center;}
+.schip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--rs);padding:6px 12px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8);}
+.schip .val{color:#fcd89a;}
+.main-nav{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none;}
+.main-nav::-webkit-scrollbar{display:none;}
+.nav-btn{flex-shrink:0;padding:10px 15px;border:none;background:none;color:rgba(255,255,255,.5);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;border-radius:var(--rs) var(--rs) 0 0;}
+.nav-btn:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.07);}
+.nav-btn.active{color:white;border-bottom-color:#fcd89a;background:rgba(255,255,255,.09);}
+
+/* ─── MAIN ─── */
+.main{padding:26px;max-width:1360px;margin:0 auto;}
+.section{display:none;animation:fadeIn .3s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);margin-bottom:8px;}
+.sec-sub{font-size:14.5px;color:var(--ink2);margin-bottom:22px;line-height:1.65;max-width:760px;}
+
+/* ─── CARDS ─── */
+.card{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:22px;margin-bottom:18px;box-shadow:0 1px 4px rgba(30,45,78,.07);transition:box-shadow .2s;}
+.card:hover{box-shadow:0 4px 16px rgba(30,45,78,.1);}
+.card-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+
+/* ─── HIGHLIGHTS ─── */
+.hl{border-radius:var(--rs);padding:13px 16px;margin:8px 0;font-size:13.5px;line-height:1.65;}
+.hl-title{font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.hl-blue{background:var(--blue-l);border:1px solid var(--blue-m);}
+.hl-blue .hl-title,.hl-blue strong{color:var(--blue);}
+.hl-green{background:var(--green-l);border:1px solid var(--green-m);}
+.hl-green .hl-title,.hl-green strong{color:var(--green);}
+.hl-amber{background:var(--amber-l);border:1px solid var(--amber-m);}
+.hl-amber .hl-title,.hl-amber strong{color:var(--amber);}
+.hl-coral{background:var(--coral-l);border:1px solid var(--coral-m);}
+.hl-coral .hl-title,.hl-coral strong{color:var(--coral);}
+.hl-purple{background:var(--purple-l);border:1px solid var(--purple-m);}
+.hl-purple .hl-title,.hl-purple strong{color:var(--purple);}
+.hl-rose{background:var(--rose-l);border:1px solid var(--rose-m);}
+.hl-rose .hl-title,.hl-rose strong{color:var(--rose);}
+.hl-teal{background:var(--teal-l);border:1px solid var(--teal-m);}
+.hl-teal .hl-title,.hl-teal strong{color:var(--teal);}
+.hl-navy{background:#eef1f8;border:1px solid #c5d0e8;}
+.hl-navy .hl-title,.hl-navy strong{color:var(--navy);}
+
+/* ─── PILLS ─── */
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.pill{font-size:10.5px;padding:3px 9px;border-radius:11px;font-weight:600;}
+.pill-amber{background:var(--amber-l);color:var(--amber);}
+.pill-green{background:var(--green-l);color:var(--green);}
+.pill-coral{background:var(--coral-l);color:var(--coral);}
+.pill-purple{background:var(--purple-l);color:var(--purple);}
+.pill-blue{background:var(--blue-l);color:var(--blue);}
+.pill-navy{background:var(--navy);color:white;}
+
+/* ─── BUTTONS ─── */
+.btn{padding:9px 20px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:var(--navy);color:white;}
+.btn-primary:hover{background:var(--navy2);}
+.btn-secondary{background:white;color:var(--ink2);border-color:var(--cream3);}
+.btn-secondary:hover{border-color:var(--navy);color:var(--navy);}
+.btn-green{background:var(--green);color:white;}
+.btn-green:hover{background:#26875a;}
+.btn-purple{background:var(--purple);color:white;}
+.btn-purple:hover{background:#6d28d9;}
+
+/* ─── ACCORDION ─── */
+.accordion{margin-bottom:7px;}
+.acc-btn{width:100%;background:var(--cream);border:1px solid var(--cream3);border-radius:var(--rs);padding:12px 17px;text-align:left;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .2s;}
+.acc-btn:hover{background:var(--cream2);}
+.acc-btn.open{border-radius:var(--rs) var(--rs) 0 0;border-bottom-color:transparent;background:var(--cream2);}
+.acc-arrow{transition:transform .25s;color:var(--ink3);font-size:13px;}
+.acc-btn.open .acc-arrow{transform:rotate(180deg);}
+.acc-body{background:white;border:1px solid var(--cream3);border-top:none;border-radius:0 0 var(--rs) var(--rs);padding:15px 17px;display:none;font-size:13.5px;line-height:1.7;color:var(--ink2);}
+.acc-body.open{display:block;}
+
+/* ─── CHANGE THE CLUE SIMULATOR ─── */
+.sim-wrap{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:24px;box-shadow:0 1px 4px rgba(30,45,78,.07);margin-bottom:22px;}
+.sim-base{background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--rs);padding:15px;font-size:14px;line-height:1.75;color:var(--ink);margin-bottom:16px;font-style:italic;}
+.sim-instruction{font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:14px;}
+.sim-variants{display:grid;gap:10px;margin-bottom:16px;}
+.sim-variant{border:2px solid var(--cream3);background:var(--cream);border-radius:var(--rs);padding:14px 16px;cursor:pointer;transition:all .25s;}
+.sim-variant:hover{border-color:var(--purple-m);background:var(--purple-l);}
+.sim-variant.selected{border-color:var(--purple);background:var(--purple-l);}
+.sim-clue-label{font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.sim-variant-text{font-size:13.5px;color:var(--ink);line-height:1.6;}
+.sim-result{background:linear-gradient(135deg,var(--purple-l),var(--blue-l));border:2px solid var(--purple-m);border-radius:var(--r);padding:20px;display:none;margin-top:4px;}
+.sim-result.shown{display:block;animation:fadeIn .3s ease;}
+.sim-dm-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--purple);margin-bottom:8px;}
+
+/* ─── QUIZ ─── */
+.quiz-wrap{max-width:740px;}
+.q-prog-bar{background:var(--cream3);border-radius:4px;height:8px;overflow:hidden;margin-bottom:18px;}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:4px;transition:width .4s ease;}
+.q-label{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.q-scenario{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--rs) var(--rs) 0;padding:14px 16px;font-size:14px;line-height:1.75;color:var(--ink);margin-bottom:16px;}
+.q-text{font-size:15px;font-weight:700;color:var(--navy);line-height:1.6;margin-bottom:16px;}
+.ans-grid{display:grid;gap:8px;margin-bottom:12px;}
+.ans-opt{background:var(--cream);border:2px solid var(--cream3);border-radius:var(--rs);padding:12px 16px;font-size:13.5px;cursor:pointer;transition:all .2s;text-align:left;font-family:'DM Sans',sans-serif;color:var(--ink);display:flex;gap:11px;align-items:flex-start;}
+.ans-opt:hover:not(.locked){border-color:var(--blue-m);background:var(--blue-l);}
+.ans-letter{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--cream3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ink3);margin-top:1px;}
+.ans-opt.correct{background:var(--green-l);border-color:var(--green);color:var(--ink);}
+.ans-opt.correct .ans-letter{background:var(--green);color:white;}
+.ans-opt.wrong{background:var(--coral-l);border-color:var(--coral);color:var(--ink);}
+.ans-opt.wrong .ans-letter{background:var(--coral);color:white;}
+.ans-opt.show-correct{background:var(--amber-l);border-color:var(--amber);}
+.ans-opt.show-correct .ans-letter{background:var(--amber);color:white;}
+.ans-opt.locked{cursor:default;}
+.fb-box{padding:14px 18px;border-radius:var(--rs);font-size:13.5px;line-height:1.7;display:none;margin-top:10px;}
+.fb-box.shown{display:block;}
+.fb-box.fb-correct{background:var(--green-l);border:1px solid var(--green-m);}
+.fb-box.fb-wrong{background:var(--coral-l);border:1px solid var(--coral-m);}
+.fb-title{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.fb-box.fb-correct .fb-title{color:var(--green);}
+.fb-box.fb-wrong .fb-title{color:var(--coral);}
+.q-nav-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+
+/* ─── SCORE SCREEN ─── */
+.score-screen{text-align:center;padding:36px 20px;}
+.big-num{font-family:'Playfair Display',serif;font-size:80px;font-weight:900;background:linear-gradient(135deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.score-sub{font-size:18px;color:var(--ink2);margin-top:8px;margin-bottom:20px;}
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--amber-l),var(--green-l));border:2px solid var(--amber-m);border-radius:var(--r);padding:12px 22px;font-size:14px;font-weight:700;color:var(--amber);}
+.badges-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.retry-btn{margin-top:20px;padding:12px 28px;background:var(--navy);color:white;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.retry-btn:hover{background:var(--navy2);}
+
+/* ─── CASES ─── */
+.case-card{background:white;border:1px solid var(--cream3);border-radius:var(--r);overflow:hidden;margin-bottom:22px;box-shadow:0 1px 4px rgba(30,45,78,.07);}
+.case-hdr{padding:14px 22px;border-bottom:1px solid var(--cream3);display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);}
+.case-num{background:var(--navy);color:white;border-radius:var(--rs);padding:3px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+.case-setting-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:11px;background:var(--blue-l);color:var(--blue);}
+.case-dm-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:11px;background:var(--purple-l);color:var(--purple);}
+.case-body{padding:22px;}
+.patient-block{background:var(--cream);border-radius:var(--rs);padding:15px;margin-bottom:14px;border-left:4px solid var(--navy);}
+.patient-label{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.patient-text{font-size:14px;line-height:1.75;color:var(--ink);}
+.quote-block{background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--rs);padding:14px 16px 14px 36px;font-size:14.5px;font-style:italic;color:var(--ink);margin:12px 0;position:relative;}
+.quote-block::before{content:'"';font-family:'Playfair Display',serif;font-size:44px;color:var(--amber-m);position:absolute;top:-6px;left:8px;line-height:1;}
+.case-q{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:14px;margin-top:16px;}
+.case-reveal-btn{margin-top:14px;padding:10px 22px;background:var(--navy);color:white;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.case-reveal-btn:hover{background:var(--navy2);}
+.case-analysis{display:none;margin-top:16px;}
+.case-analysis.shown{display:block;animation:fadeIn .3s ease;}
+
+/* ─── MEMORY TRICKS ─── */
+.mnemo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.mnemo-card{background:white;border:1px solid var(--cream3);border-radius:var(--r);padding:20px;box-shadow:0 1px 4px rgba(30,45,78,.07);transition:all .25s;}
+.mnemo-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(30,45,78,.1);}
+.mnemo-dm{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.mnemo-reveal-btn{width:100%;padding:8px;border:1px solid var(--purple-m);background:var(--purple-l);color:var(--purple);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:10px;transition:all .2s;}
+.mnemo-reveal-btn:hover{background:var(--purple);color:white;}
+.mnemo-content{display:none;margin-top:10px;padding:12px;background:var(--cream);border-radius:var(--rs);font-size:13px;color:var(--ink2);line-height:1.6;}
+.mnemo-content.shown{display:block;}
+.mnemo-word{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--amber);margin-bottom:6px;letter-spacing:1px;}
+
+/* ─── RAPID REVIEW ─── */
+.rr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.rr-card{background:white;border-radius:var(--r);overflow:hidden;border:1px solid var(--cream3);box-shadow:0 1px 4px rgba(30,45,78,.07);}
+.rr-head{padding:13px 18px;border-bottom:1px solid var(--cream3);display:flex;align-items:center;gap:10px;}
+.rr-emoji{font-size:22px;}
+.rr-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--navy);}
+.rr-rows{padding:0 18px 14px;}
+.rr-row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--cream3);font-size:12.5px;}
+.rr-row:last-child{border:none;}
+.rr-lbl{font-weight:700;color:var(--ink3);font-size:10px;text-transform:uppercase;letter-spacing:.4px;min-width:90px;flex-shrink:0;padding-top:2px;}
+.rr-val{color:var(--ink2);line-height:1.5;}
+
+/* ─── UTILITY ─── */
+.hidden{display:none!important;}
+.mt8{margin-top:8px;}.mt16{margin-top:16px;}.mt24{margin-top:24px;}
+.mb8{margin-bottom:8px;}.mb16{margin-bottom:16px;}.mb24{margin-bottom:24px;}
+.flex-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+ul.styled{list-style:none;margin-top:8px;}
+ul.styled li{padding:5px 0;font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--cream3);line-height:1.5;}
+ul.styled li:last-child{border:none;}
+ul.styled li::before{content:'→ ';color:var(--ink4);}
+.clue-highlight{background:var(--amber-m);padding:1px 5px;border-radius:3px;font-weight:700;color:var(--navy);font-style:normal;}
+@media(max-width:768px){.app-header{padding:14px 14px 0;}.main{padding:14px;}}
+@media(max-width:480px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-eyebrow">🧠 NCLEX Mastery Lab</div>
+      <div class="brand-title">Defense Mechanisms <span>Interactive Mastery Lab</span></div>
+      <div class="brand-part">Part 2 of 2 — Simulator, Practice, Cases, Quiz, Rapid Review</div>
+    </div>
+    <div class="score-chips">
+      <div class="schip">Practice: <span class="val" id="practiceScoreDisplay">0/0</span></div>
+      <div class="schip">Quiz: <span class="val" id="quizScoreDisplay">0/0</span></div>
+      <div class="schip">Cases: <span class="val" id="caseScoreDisplay">0/0</span></div>
+    </div>
+    <div class="credit-box">
+      <div class="credit-by">Designed &amp; Developed by</div>
+      <div class="credit-name">Hilary Homaii</div>
+      <div class="credit-role">Curriculum Developer &amp; Designer</div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <button class="nav-btn active" onclick="showSection('s6',this)">🔄 Change the Clue</button>
+    <button class="nav-btn" onclick="showSection('s7',this)">📝 NCLEX Practice</button>
+    <button class="nav-btn" onclick="showSection('s8',this)">🏥 Case Studies</button>
+    <button class="nav-btn" onclick="showSection('s9',this)">🧩 Memory Tricks</button>
+    <button class="nav-btn" onclick="showSection('s10',this)">✅ Quick Quiz</button>
+    <button class="nav-btn" onclick="showSection('s11',this)">⚡ Rapid Review</button>
+  </nav>
+</header>
+
+<div class="main">
+
+<!-- ═══════════ S6: CHANGE THE CLUE ═══════════ -->
+<div id="s6" class="section active">
+  <div class="sec-title">🔄 Change the Clue Simulator</div>
+  <div class="sec-sub">Watch how changing ONE detail in a scenario changes the defense mechanism entirely. This is the most powerful way to master the differences between overlapping mechanisms.</div>
+  <div id="simContent"></div>
+</div>
+
+<!-- ═══════════ S7: NCLEX PRACTICE ═══════════ -->
+<div id="s7" class="section">
+  <div class="sec-title">📝 NCLEX Practice Questions</div>
+  <div class="sec-sub">30 NCLEX-style questions with full rationales. Every question explains the correct answer, the key clue, and why each distractor is wrong.</div>
+  <div class="quiz-wrap" id="practiceContainer"></div>
+</div>
+
+<!-- ═══════════ S8: CASE STUDIES ═══════════ -->
+<div id="s8" class="section">
+  <div class="sec-title">🏥 Case Studies &amp; Clinical Scenarios</div>
+  <div class="sec-sub">15 rich clinical cases across real nursing settings. Answer the question, then reveal the full psychological analysis, therapeutic approach, and what to avoid.</div>
+  <div id="caseContainer"></div>
+</div>
+
+<!-- ═══════════ S9: MEMORY TRICKS ═══════════ -->
+<div id="s9" class="section">
+  <div class="sec-title">🧩 Memory Tricks &amp; Mnemonics</div>
+  <div class="sec-sub">Smart, classroom-tested memory tools for every major defense mechanism. Click each card to reveal the mnemonic and teaching explanation.</div>
+  <div class="mnemo-grid" id="mnemoGrid"></div>
+</div>
+
+<!-- ═══════════ S10: QUICK QUIZ ═══════════ -->
+<div id="s10" class="section">
+  <div class="sec-title">✅ Quick Quiz — 35 Questions</div>
+  <div class="sec-sub">Test your mastery with 35 shuffled questions. Instant feedback, full rationales, and score tracking after every answer.</div>
+  <div class="quiz-wrap" id="quizContainer"></div>
+</div>
+
+<!-- ═══════════ S11: RAPID REVIEW ═══════════ -->
+<div id="s11" class="section">
+  <div class="sec-title">⚡ Rapid Review Dashboard</div>
+  <div class="sec-sub">Pre-exam quick reference. Hallmark clues, common traps, one-line differentiators, and "If you see this, think this" cards for every mechanism.</div>
+
+  <div class="grid-2 mb24">
+    <div class="card">
+      <div class="card-title">🎯 "If You See This, Think This"</div>
+      <ul class="styled">
+        <li><strong>Complete refusal to believe the diagnosis →</strong> Denial</li>
+        <li><strong>Cannot remember traumatic event (unaware of gap) →</strong> Repression</li>
+        <li><strong>"I'll deal with that later" (conscious choice) →</strong> Suppression</li>
+        <li><strong>Accuses others of feelings they themselves have →</strong> Projection</li>
+        <li><strong>Takes feelings out on a safer, unrelated target →</strong> Displacement</li>
+        <li><strong>Adult becomes childlike under new stress →</strong> Regression</li>
+        <li><strong>Creates plausible-sounding excuse for behavior →</strong> Rationalization</li>
+        <li><strong>Acts opposite of actual feeling — exaggerated →</strong> Reaction Formation</li>
+        <li><strong>Impulse channeled into sport, art, creative work →</strong> Sublimation</li>
+        <li><strong>Neurological symptom + no organic cause + stressor →</strong> Conversion</li>
+        <li><strong>"Watching myself from outside" — trauma context →</strong> Dissociation</li>
+        <li><strong>Excels in X to make up for weakness in Y →</strong> Compensation</li>
+        <li><strong>Ritual to "undo" a guilty thought or action →</strong> Undoing</li>
+        <li><strong>Analyzes situation clinically — no emotional expression →</strong> Intellectualization</li>
+        <li><strong>Adopts traits/identity of admired or feared person →</strong> Identification</li>
+        <li><strong>"Best nurse ever" → next day "incompetent" →</strong> Splitting</li>
+        <li><strong>"It's not that serious" — acknowledges but shrinks it →</strong> Minimization</li>
+        <li><strong>Anger channeled into meaningful service for others →</strong> Altruism</li>
+        <li><strong>Jokes about illness while staying compliant →</strong> Humor (Mature)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ Top Student Mistakes</div>
+      <div class="hl hl-coral mb8"><div class="hl-title">Repression vs Suppression</div>Suppression = CONSCIOUS ("I'll think about it later"). Repression = UNCONSCIOUS (no awareness of the buried material). This distinction is tested constantly.</div>
+      <div class="hl hl-coral mb8"><div class="hl-title">Projection vs Displacement</div>Projection: person no longer owns the feeling — assigns it to someone ELSE. Displacement: person still OWNS the feeling — just takes it out on the wrong target.</div>
+      <div class="hl hl-coral mb8"><div class="hl-title">Rationalization vs Intellectualization</div>Rationalization: justifies YOUR BEHAVIOR with logic. Intellectualization: avoids FEELING a situation through analysis. No excuse-making in intellectualization.</div>
+      <div class="hl hl-coral mb8"><div class="hl-title">Sublimation vs Displacement</div>Sublimation outlet = CONSTRUCTIVE and socially valued. Displacement outlet = just a different target (possibly harmful). Ask: does society benefit from the outlet?</div>
+      <div class="hl hl-coral mb8"><div class="hl-title">Denial vs Minimization</div>Denial = zero acknowledgment ("I don't have it"). Minimization = acknowledges it exists ("Yes, but it's nothing serious"). One word can change the answer.</div>
+      <div class="hl hl-coral"><div class="hl-title">Conversion vs Malingering</div>Conversion = unconscious, involuntary. Malingering = conscious, deliberate faking for external gain. NCLEX almost always means Conversion unless context clearly signals intentional deception.</div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">🏆 NCLEX Cheat Sheet</div>
+    <div class="grid-3">
+      <div class="hl hl-green"><div class="hl-title">Most Adaptive (Choose These)</div>Sublimation, Humor, Altruism. When asked "which is MOST adaptive?" — these always beat neurotic or primitive options.</div>
+      <div class="hl hl-amber"><div class="hl-title">When Safety = Priority</div>Denial blocking safety-critical treatment or recognition of danger always requires immediate nursing action — regardless of psychological understanding.</div>
+      <div class="hl hl-blue"><div class="hl-title">Therapeutic Communication Rule</div>Never aggressively confront denial in acute grief. Never argue with defense mechanisms. Meet the patient where they are. Explore the underlying feeling.</div>
+      <div class="hl hl-coral"><div class="hl-title">Physical Symptoms → Think</div>Conversion = specific neurological symptom + stressor. Somatization = multiple diffuse symptoms (chronic). Malingering = deliberate, conscious faking.</div>
+      <div class="hl hl-purple"><div class="hl-title">Splitting = BPD Classic</div>All-good or all-bad with sudden complete reversal. Nursing priority = consistent, unified team approach. Do NOT reinforce the split.</div>
+      <div class="hl hl-rose"><div class="hl-title">Suppression = Only Conscious Defense</div>All other defense mechanisms are unconscious. Suppression alone is deliberate and intentional. This one distinction is tested repeatedly.</div>
+    </div>
+  </div>
+
+  <div class="rr-grid" id="rrGrid"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+'use strict';
+
+// ═══════════════════════════════════
+// CHANGE THE CLUE DATA
+// ═══════════════════════════════════
+const SIM_DATA = [
+  {
+    title:'Scenario A — A patient just received a serious diagnosis',
+    base:'Maria, 38, was just told by her doctor that she has a serious illness. She turns to the nurse and says…',
+    variants:[
+      {clue:'Changed clue: Complete rejection of the diagnosis',text:'"The doctor must have made a mistake. I feel completely fine. There is nothing wrong with me."',dm:'Denial',color:'var(--coral)',why:'Maria refuses to acknowledge the reality of the diagnosis at all. There is zero acknowledgment — complete rejection. This is Denial — the person acts as though the threatening reality does not exist.'},
+      {clue:'Changed clue: Acknowledges it but dramatically shrinks it',text:'"Yes, the doctor told me. But honestly, it\'s a minor thing — people deal with this all the time. It\'s really not that serious."',dm:'Minimization',color:'var(--amber)',why:'Maria now ACKNOWLEDGES the illness (no denial) but significantly reduces its perceived seriousness. She knows it\'s there — she\'s making it small. That\'s Minimization, not Denial.'},
+      {clue:'Changed clue: Engages analytically — no emotional response',text:'"I know. I\'ve been reading everything about it — the epidemiology, the treatment modalities, the five-year survival curves…" (speaks calmly, shows no visible distress)',dm:'Intellectualization',color:'var(--blue)',why:'Maria acknowledges the reality and engages with it — but ONLY through analysis, with no emotional experience. She is creating psychological distance through cognition. That\'s Intellectualization.'},
+      {clue:'Changed clue: Consciously chooses to postpone thinking about it',text:'"I know. I\'m trying not to think about it right now — I need to get through today. I\'ll process it this evening when I\'m home."',dm:'Suppression',color:'var(--green)',why:'Maria KNOWS about the illness and is AWARE she\'s setting the feeling aside intentionally. The choice is deliberate and conscious — she knows the feeling is there. That\'s Suppression (not Repression, which is unconscious).'},
+      {clue:'Changed clue: Attributes her own hostility TO the doctor',text:'"You know what? The doctor never liked me. She\'s always been cold and negative toward me since my very first appointment."',dm:'Projection',color:'var(--purple)',why:'Maria likely feels hostility toward the doctor for delivering bad news. Rather than own that feeling, she assigns it to the doctor ("she never liked me"). Her own hostility becomes the doctor\'s trait. That\'s Projection.'}
+    ]
+  },
+  {
+    title:'Scenario B — Jason has intense aggressive feelings',
+    base:'Jason, 22, has intense aggressive impulses he struggles to manage. Today he chooses to…',
+    variants:[
+      {clue:'Changed clue: Channels aggression into a valued, constructive outlet',text:'...join a competitive boxing gym. He trains six days a week with complete discipline. He has had no violent incidents in six months.',dm:'Sublimation',color:'var(--green)',why:'Jason\'s aggressive impulse is channeled into a socially valued, constructive activity. The energy is transformed upward into something beneficial. This is Sublimation — the most mature of these options.'},
+      {clue:'Changed clue: Takes anger out on a different, safer target',text:'...come home furious after a conflict at work and scream at his roommate over a minor mess in the kitchen.',dm:'Displacement',color:'var(--amber)',why:'Jason still FEELS the anger — it just has the wrong address. He redirects it from the unsafe source (work) to a safer target (roommate). Same feeling, wrong recipient. That\'s Displacement — NOT Sublimation.'},
+      {clue:'Changed clue: Attributes his own aggression to those around him',text:'...frequently accuse his friends of being hostile and violent, saying "everyone in this group has anger problems." His friends are notably calmer than Jason.',dm:'Projection',color:'var(--purple)',why:'Jason cannot own his aggressive impulses, so he experiences them as coming FROM others. He perceives hostility in friends who are actually calmer than he is. He\'s projecting his inner state outward. That\'s Projection.'},
+      {clue:'Changed clue: Expresses the OPPOSITE of aggression — excessively',text:'...become the most vocal peace advocate in his community, giving public talks on non-violence. He has never addressed his internal rage in therapy.',dm:'Reaction Formation',color:'var(--rose)',why:'Jason\'s real feeling (aggression) is transformed into its opposite (peace advocacy) and expressed with exaggerated intensity. The clue: he is NOT genuinely peaceful internally — the advocacy is a reaction against what is actually felt. That\'s Reaction Formation.'}
+    ]
+  },
+  {
+    title:'Scenario C — Claire loses her first patient as a nurse',
+    base:'Claire, a new nurse, is struggling after losing her first patient. In response, she…',
+    variants:[
+      {clue:'Changed clue: Has no memory — unaware the gap exists',text:'...cannot recall the events of the patient\'s final hours, even though colleagues confirm she was present and composed throughout. She has no awareness that her memory of that period is missing.',dm:'Repression',color:'var(--blue)',why:'Claire has no access to the memory and is UNAWARE it has been buried. This is not a choice — the material is blocked from consciousness automatically. This is Repression — unconscious exclusion of painful material.'},
+      {clue:'Changed clue: Deliberately sets grief aside during her shift',text:'...thinks during the next shift, "I\'m going to focus on my current patients right now and allow myself to grieve properly tonight. I\'m not ready to process it here."',dm:'Suppression',color:'var(--green)',why:'Claire is AWARE she is setting the grief aside and is CHOOSING to do so at a specific time. The feeling is fully accessible — she\'s choosing not to engage with it now. This is conscious Suppression.'},
+      {clue:'Changed clue: Researches the death analytically — no grief visible',text:'...begins researching end-of-life care standards, comfort care literature, and symptom management protocols. She discusses the case in clinical terms. She shows no visible grief.',dm:'Intellectualization',color:'var(--blue)',why:'Claire processes the experience exclusively through analysis — facts, protocols, research. She acknowledges it happened but creates emotional distance through cognition. This is Intellectualization.'},
+      {clue:'Changed clue: Channels grief into helping others in the same situation',text:'...begins volunteering with bereaved families and creates a staff support program for nurses who have lost patients. She describes finding deep meaning in the work.',dm:'Altruism',color:'var(--teal)',why:'Claire uses her painful experience to help others in analogous situations — and finds genuine meaning in it. This is not avoidance; it\'s transformation. The pain fuels purposeful helping. This is Altruism — a mature defense.'},
+      {clue:'Changed clue: Detaches from self during the event — "watches from outside"',text:'...describes the experience: "I knew it was happening but it was like I wasn\'t in my body. I was watching myself from the other side of the room."',dm:'Dissociation',color:'var(--purple)',why:'Claire describes depersonalization — detachment from her sense of self during a traumatic experience. She has not forgotten it (not repression); she experienced it from outside herself. That\'s Dissociation.'}
+    ]
+  },
+  {
+    title:'Scenario D — A patient refuses to follow through on treatment',
+    base:'A patient is asked why they haven\'t been following their treatment plan. They respond…',
+    variants:[
+      {clue:'Changed clue: Creates a logical-sounding excuse for the behavior',text:'"Those group sessions are scientifically unproven anyway. The research on this treatment is very mixed, and I\'ve never done well in group settings personally."',dm:'Rationalization',color:'var(--purple)',why:'The patient provides a plausible-sounding reason to justify skipping treatment. The logic is self-serving — it shifts responsibility and protects self-image. That\'s Rationalization.'},
+      {clue:'Changed clue: Rejects the need for treatment entirely',text:'"I don\'t actually think I need to be in this program. There\'s nothing wrong with me that requires treatment."',dm:'Denial',color:'var(--coral)',why:'The patient rejects the premise that they need treatment at all — complete rejection of the clinical reality. That\'s Denial, which here is maladaptive and a safety concern.'},
+      {clue:'Changed clue: Agrees verbally but covertly undermines follow-through',text:'"Sure, I\'ll come to every session." (Patient then consistently "forgets" appointment times despite reminders.)',dm:'Passive Aggression',color:'var(--ink3)',why:'The patient expresses surface compliance ("sure") but indirectly sabotages outcomes through consistent "forgetting." Hostility toward the treatment plan is expressed covertly — not openly. That\'s Passive Aggression.'},
+      {clue:'Changed clue: Acknowledges the problem but shrinks its importance',text:'"Yes, I\'ve been missing some sessions, but it\'s really just a minor issue. Plenty of people deal with this without any formal treatment."',dm:'Minimization',color:'var(--amber)',why:'The patient acknowledges missing sessions (no denial) but dramatically reduces the significance of both the behavior and the underlying problem. That\'s Minimization.'}
+    ]
+  }
+];
+
+// ═══════════════════════════════════
+// NCLEX PRACTICE QUESTIONS (30)
+// ═══════════════════════════════════
+const PRACTICE_Q = [
+  {
+    scenario:'A patient told she has breast cancer says, "The lab definitely mixed up my results. I feel perfectly fine — there is absolutely nothing wrong with me."',
+    q:'Which defense mechanism is the client demonstrating?',
+    opts:['Rationalization','Minimization','Denial','Suppression'],
+    correct:2,
+    clue:'"Nothing wrong with me" — complete rejection of the diagnosis, zero acknowledgment.',
+    rationale:'The patient is refusing to acknowledge the reality of the diagnosis at all. She is not minimizing it (which would acknowledge it exists), not making an excuse for behavior (rationalization), and not consciously postponing it (suppression). She is rejecting it entirely. This is Denial — a complete refusal to acknowledge a painful reality.',
+    trap:'Students pick Rationalization because she gives a reason (lab mix-up). But rationalization justifies BEHAVIORS — this is rejecting a FACT about her health.'
+  },
+  {
+    scenario:'A combat veteran has no memory of witnessing a comrade\'s death during combat, though multiple witnesses and his own military record confirm he was present.',
+    q:'Which defense mechanism best explains this?',
+    opts:['Suppression','Repression','Dissociation','Minimization'],
+    correct:1,
+    clue:'No memory of a confirmed traumatic event — person unaware the gap exists.',
+    rationale:'The veteran has no conscious memory of the event and is unaware this material is buried — it has been automatically excluded from awareness by the unconscious mind. This is Repression. Suppression would require him to be consciously aware of choosing not to think about it. Dissociation involves a break in the sense of SELF or identity, not just a specific buried memory.',
+    trap:'Dissociation tempts students because it also involves memory gaps — but dissociation involves a break in CONSCIOUSNESS or IDENTITY, not just buried specific memories.'
+  },
+  {
+    scenario:'A nurse who is very frustrated with her charge nurse comes home and snaps at her partner for leaving a dish on the counter.',
+    q:'Which defense mechanism is this nurse demonstrating?',
+    opts:['Projection','Displacement','Reaction Formation','Passive Aggression'],
+    correct:1,
+    clue:'Frustration from the charge nurse redirected to a safer, unrelated target (partner).',
+    rationale:'The nurse still OWNS her frustration — she just directs it at the wrong target. Same feeling, wrong address. This is Displacement. Projection would have her experiencing the partner or charge nurse as the one who is frustrated. Reaction Formation would have her express excessive warmth toward the charge nurse.',
+    trap:'Students choose Projection because she is speaking toward someone else. But in Projection the FEELING is attributed to the other person as their feeling. In Displacement the person still feels it — wrong target.'
+  },
+  {
+    scenario:'A patient with anger management issues joins a competitive wrestling team and trains daily. His coach reports he is disciplined and focused. He has had no violent incidents in months.',
+    q:'Which defense mechanism is this patient demonstrating?',
+    opts:['Displacement','Sublimation','Compensation','Reaction Formation'],
+    correct:1,
+    clue:'Unacceptable aggressive impulse → socially valued, constructive athletic activity.',
+    rationale:'The patient is channeling an unacceptable impulse (aggression) into a socially accepted, constructive, valued activity. This is Sublimation — the most mature of the options. Displacement would redirect aggression to a different (possibly harmful) target. Compensation involves excelling to offset a weakness, not channeling an impulse.',
+    trap:'Students confuse Sublimation and Displacement because both redirect energy. Key: Sublimation redirects into a CONSTRUCTIVE, VALUED outlet. Displacement just moves the feeling to a different (possibly harmful) target.'
+  },
+  {
+    scenario:'A 7-year-old who had been toilet-trained for two years begins bedwetting again shortly after her parents separate.',
+    q:'Which defense mechanism is this child demonstrating?',
+    opts:['Undoing','Dissociation','Conversion','Regression'],
+    correct:3,
+    clue:'Previously mastered behavior returns following a specific stressor — "completely unlike her before."',
+    rationale:'The child has returned to a behavior characteristic of an earlier developmental stage in response to the stress of the separation. She had achieved toilet training — this is a RETREAT from that higher level under stress. This is Regression — new, stress-triggered, developmentally earlier behavior. Conversion involves specific neurological symptoms symbolically related to a conflict.',
+    trap:'Conversion is tempting because bedwetting seems physical. But Conversion involves NEUROLOGICAL symptoms (paralysis, blindness, loss of voice) with a symbolic connection to a specific conflict — not developmental regression.'
+  },
+  {
+    scenario:'A client on the psychiatric unit says to one nurse: "You are the only person who truly understands me — you are the best nurse I have ever had." The following morning, the same client tells the charge nurse that this nurse is "completely incompetent and has never cared about anyone."',
+    q:'Which defense mechanism is being demonstrated?',
+    opts:['Displacement','Projection','Splitting','Reaction Formation'],
+    correct:2,
+    clue:'Extreme idealization → sudden complete devaluation of the SAME person with no apparent cause.',
+    rationale:'The client is unable to hold ambivalence — instead, the nurse is either entirely idealized or completely devalued. This extreme, sudden reversal in perception without apparent cause is the hallmark of Splitting, most commonly associated with Borderline Personality Disorder. The nursing priority is consistent team communication and a unified approach.',
+    trap:'Reaction Formation has a reversal too — but Reaction Formation is a CONTINUOUS pattern of expressing opposite feeling. Splitting involves sudden polar reversals in PERCEPTION of another person between separate episodes.'
+  },
+  {
+    scenario:'A patient develops sudden paralysis of her right arm with no neurological cause on examination, which appeared the morning she was scheduled to testify in a legal case involving her family.',
+    q:'Which defense mechanism best explains this physical symptom?',
+    opts:['Somatization','Malingering','Conversion','Dissociation'],
+    correct:2,
+    clue:'Specific neurological symptom + identifiable emotional stressor + normal workup + symbolic timing.',
+    rationale:'A specific neurological symptom (arm paralysis) appeared immediately following an identifiable emotional stressor (testifying) with no organic cause. The timing and specificity suggest Conversion — unconscious expression of psychological conflict through a specific neurological symptom. Somatization involves multiple diffuse symptoms over a long period. Malingering is CONSCIOUS faking — Conversion is UNCONSCIOUS.',
+    trap:'Malingering is very tempting because the timing seems suspicious. But Conversion is unconscious — the patient is not deliberately faking. The symptom is genuinely real to her.'
+  },
+  {
+    scenario:'A client who has harbored hostility toward her mother-in-law brings her gifts weekly, volunteers to help her with every errand, and tells everyone, "She is simply wonderful — I just adore her." Family members notice she appears visibly tense whenever the mother-in-law visits.',
+    q:'Which defense mechanism best explains this behavior?',
+    opts:['Altruism','Sublimation','Reaction Formation','Rationalization'],
+    correct:2,
+    clue:'Exaggerated positive behavior directed at the SAME person toward whom negative feeling exists — visible tension reveals the true feeling.',
+    rationale:'The client\'s real feeling (hostility) is unacceptable to her, so she unconsciously expresses its opposite — exaggerated warmth and service. The visible tension during visits is the critical clue that the positive expression is not genuine. The behavior is disproportionately intense. This is Reaction Formation. Altruism involves channeling personal PAIN into helping others, with genuine satisfaction.',
+    trap:'Altruism looks similar because she is being generous. But Altruism requires genuine satisfaction and is driven by personal PAIN/GRIEF, not by inverting a hostile feeling toward the same target.'
+  },
+  {
+    scenario:'A client who lost his job due to substance use says: "The company was going under financially anyway. And my supervisor had always targeted me personally — I was never given a fair chance regardless of my performance."',
+    q:'Which defense mechanism is the client using?',
+    opts:['Projection','Rationalization','Denial','Intellectualization'],
+    correct:1,
+    clue:'Logical-sounding explanations that shift responsibility for a personal outcome away from the self.',
+    rationale:'The client acknowledges losing his job (no complete denial) but provides two plausible-sounding explanations that shift responsibility elsewhere: company finances and supervisor bias. These justify the outcome while avoiding examination of his own role. This is Rationalization. Projection would involve attributing his own unacceptable feelings (e.g., shame, anger) to the supervisor as the supervisor\'s feelings about him.',
+    trap:'The supervisor comment tempts Projection. But Projection assigns the client\'s own unacceptable FEELINGS to another person. Here, he is making EXCUSES for a specific outcome — that is Rationalization.'
+  },
+  {
+    scenario:'After being rejected from medical school, a student says: "I never really wanted to be a doctor anyway. I always preferred working with people in a more personal, hands-on capacity."',
+    q:'Which defense mechanism is this?',
+    opts:['Sublimation','Reaction Formation','Rationalization','Compensation'],
+    correct:2,
+    clue:'Outcome occurred → explanation produced that makes the outcome seem desired all along ("sour grapes").',
+    rationale:'The student provides a logical-sounding reason that reframes the rejection as something she actually wanted — conveniently revising her preferences to fit the outcome. There was no prior evidence of this preference. This is Rationalization — the classic "sour grapes" pattern where a loss is explained away by reframing it as not having been wanted anyway.',
+    trap:'Denial tempts because she seems to be rejecting something. But she acknowledges the rejection OCCURRED — she is explaining it away, not denying it happened.'
+  },
+  {
+    scenario:'A woman whose husband of 30 years just died begins discussing the neurological mechanisms of cardiac arrest with the nurse. She reviews the pathophysiology in clinical detail. She shows no visible emotional distress.',
+    q:'Which defense mechanism is the patient demonstrating?',
+    opts:['Suppression','Denial','Intellectualization','Rationalization'],
+    correct:2,
+    clue:'Clinical, detached, analytical discussion of a deeply personal, devastating event — complete absence of emotional expression.',
+    rationale:'The patient is fully engaging with the reality of her husband\'s death (no denial) but is processing it exclusively through an intellectual, analytical lens — avoiding the emotional experience entirely. This is Intellectualization — using cognition to create psychological distance from devastating feeling. Suppression would involve consciously setting the grief aside temporarily.',
+    trap:'Suppression is tempting because she seems to be "not feeling." But Suppression is conscious ("I\'ll feel it later"). She is actively engaging with the topic — just through analysis only. That is Intellectualization.'
+  },
+  {
+    scenario:'A nurse who frequently criticizes her manager for "playing favorites" is observed by colleagues to consistently give extra help to nurses she personally likes while giving less support to others.',
+    q:'Which defense mechanism is the nurse most likely using?',
+    opts:['Displacement','Identification','Projection','Rationalization'],
+    correct:2,
+    clue:'Accusing the manager of the exact behavior the nurse herself is demonstrating.',
+    rationale:'The nurse is attributing to her manager an unacceptable behavior (favoritism) that she herself is actually engaging in. She cannot own this trait in herself, so she experiences it as the manager\'s trait. This is Projection — her own unacceptable behavior/impulse is attributed to another person.',
+    trap:'This is a subtle Projection because what is projected is a BEHAVIOR pattern, not just an emotion. The hallmark: she accuses someone else of exactly what she is doing herself.'
+  },
+  {
+    scenario:'A 35-year-old man who was previously highly independent is hospitalized for a serious infection. He now cries when nurses leave the room, refuses to make any decisions about his care, and insists on a nurse being present constantly. His wife says this is "completely unlike the man I married."',
+    q:'Which defense mechanism is this patient demonstrating?',
+    opts:['Dependency disorder','Regression','Denial','Passive Aggression'],
+    correct:1,
+    clue:'"Completely unlike the man I married" — new, stress-triggered behavior representing retreat to an earlier developmental pattern.',
+    rationale:'The key phrase "completely unlike him" confirms this is NEW behavior — he has regressed from a previously higher level of functioning under the stress of hospitalization. This is Regression — new, situational, stress-triggered retreat to developmentally earlier behavior that typically resolves when the stressor resolves. Dependency is a longstanding personality pattern, not a new stress response.',
+    trap:'Dependency is tempting because the behavior looks like dependency. But NCLEX distinguishes: Regression = NEW + stress-triggered + previously functioned at higher level. Dependency = longstanding, not necessarily stress-triggered.'
+  },
+  {
+    scenario:'After expressing sharp frustration at a nurse during a session, a patient returns the next morning with a bouquet of flowers and apologizes profusely — far beyond what the situation warrants.',
+    q:'The patient\'s flower-giving and excessive apology is best described as which defense mechanism?',
+    opts:['Reaction Formation','Rationalization','Undoing','Compensation'],
+    correct:2,
+    clue:'Specific remedial action performed to symbolically "cancel out" a specific earlier behavior that caused guilt.',
+    rationale:'The patient performed a specific ritualistic corrective action (flowers + excessive apology) in direct response to a specific behavior (the outburst) that caused guilt. The response is excessive relative to the situation — designed to neutralize or erase the psychological impact of the earlier action. This is Undoing — event-specific, ritualistic, linked to a guilt-producing act.',
+    trap:'Reaction Formation is a CONTINUOUS pattern of expressing the opposite of a feeling — not an episodic ritualistic response to a specific incident. Undoing is always triggered by a SPECIFIC event and a SPECIFIC corrective response.'
+  },
+  {
+    scenario:'A terminally ill patient makes warm, self-aware jokes about his prognosis during every nursing visit. He is also fully compliant with his treatment plan, has completed advance directives, and regularly has meaningful conversations with his family about his wishes.',
+    q:'The patient\'s use of humor in this context is best described as:',
+    opts:['Denial that has adapted to humor','A maladaptive defense requiring assessment','A mature, adaptive coping mechanism','Minimization expressed through joking'],
+    correct:2,
+    clue:'Humor coexisting with FULL engagement with reality — treatment compliance, advance directives, family conversations.',
+    rationale:'This patient is using humor as a MATURE defense mechanism — the humor coexists with full acknowledgment of and engagement with his reality. He is not using it to avoid treatment or the truth. He is using it to make an unbearable reality tolerable. This is the adaptive use of Humor. Denial would involve rejecting the terminal diagnosis — he is clearly not doing that.',
+    trap:'The difference between adaptive humor and denial-disguised-as-humor: Is the person ALSO engaging with reality (treatment, planning, relationships)? YES = mature humor. NO = possible denial in humor form.'
+  },
+  {
+    scenario:'A woman whose son died in a drunk-driving accident founds an organization that advocates for stronger drunk-driving laws and supports families of victims. She reports the work has given her life deep meaning and purpose.',
+    q:'Which defense mechanism is this woman most likely using?',
+    opts:['Sublimation','Compensation','Altruism','Reaction Formation'],
+    correct:2,
+    clue:'Personal grief channeled into meaningful service to others in the same situation — with genuine purpose and satisfaction.',
+    rationale:'The woman is coping with her own devastating grief by dedicating herself to service for others who have experienced the same loss — and finding genuine meaning and satisfaction in it. This is Altruism — a mature defense in which personal pain fuels purposeful service to others. Sublimation would involve channeling an UNACCEPTABLE IMPULSE into a constructive activity — grief is not an unacceptable impulse.',
+    trap:'Sublimation is the most common incorrect answer here. The distinction: Sublimation channels UNACCEPTABLE IMPULSES. Altruism channels PAIN or GRIEF into service. Different driver, same constructive result.'
+  },
+  {
+    scenario:'A patient recovering from addiction becomes a peer support counselor for others in addiction recovery. He says, "Everything I went through now has meaning because I can help people who are where I was."',
+    q:'Which defense mechanism is this, and how should the nurse interpret it?',
+    opts:['Sublimation — neurotic defense requiring monitoring','Compensation — overcoming the stigma of addiction','Altruism — mature, adaptive, should be supported','Reaction Formation — expressing opposite of addiction impulse'],
+    correct:2,
+    clue:'Personal suffering transformed into meaningful service to others in the same situation — with genuine satisfaction and purpose.',
+    rationale:'The patient is channeling his own painful experience into genuine service for others facing the same struggle — and finding authentic meaning in it. This is the definition of Altruism as a mature defense mechanism. The nurse should recognize and support this as healthy, adaptive coping. There is no sign of denial, avoidance, or ongoing risk.',
+    trap:'Sublimation is tempting again. Remember: Sublimation = redirecting an UNACCEPTABLE IMPULSE (not suffering or grief). Altruism = channeling PAIN or DIFFICULT EXPERIENCE into purposeful service.'
+  },
+  {
+    scenario:'A patient who has just been informed she needs emergency surgery says, "The doctors here have always been too aggressive with their recommendations. I\'ve had a perfectly healthy lifestyle. This seems like an extreme overreaction on their part."',
+    q:'Which combination of defense mechanisms is operating?',
+    opts:['Denial and Displacement','Rationalization and Minimization','Denial only','Rationalization and Projection'],
+    correct:1,
+    clue:'"Perfectly healthy lifestyle" minimizes the problem; "doctors are too aggressive" rationalizes rejecting their recommendation.',
+    rationale:'Two mechanisms are present. "I\'ve had a perfectly healthy lifestyle" = Minimization (acknowledges she has been given a serious recommendation but minimizes her health risk). "Doctors are too aggressive" = Rationalization (a logical-sounding excuse for rejecting the recommendation). She has NOT completely rejected the reality of the recommendation (which would be Denial). Multiple mechanisms frequently operate together in real clinical presentations.',
+    trap:'Pure Denial would be "There\'s nothing wrong — they\'re wrong." This patient is more nuanced — she acknowledges there is a recommendation and then explains why it doesn\'t apply to her, which is Rationalization + Minimization.'
+  },
+  {
+    scenario:'A patient during an eye exam suddenly loses vision in her left eye during a discussion with her provider about an upcoming procedure she has been dreading for months. Full ophthalmologic workup is normal.',
+    q:'Which defense mechanism explains this presentation?',
+    opts:['Somatization','Malingering','Hypochondriasis','Conversion'],
+    correct:3,
+    clue:'Specific neurological symptom (vision loss) + identifiable emotional stressor (dreaded procedure) + normal workup + symbolic connection.',
+    rationale:'A specific neurological symptom (monocular blindness) appeared in direct temporal connection with an identifiable emotional stressor (the feared procedure discussion) with completely normal ophthalmologic workup. The specificity, the stressor connection, and the normal workup all point to Conversion. Somatization involves chronic, diffuse, multiple symptoms without this kind of specific trigger. Malingering is deliberate — Conversion is involuntary.',
+    trap:'Hypochondriasis involves FEAR of having a disease — the patient here actually has a symptom. And Conversion is NOT the same as "imaginary" — the patient genuinely cannot see. It is real to her.'
+  },
+  {
+    scenario:'A man tells his therapist, "I\'m not sure why I always end up in the same types of relationships. I seem to choose partners who are very controlling and critical — exactly like my father." The therapist notes the man has unconsciously adopted many of his father\'s mannerisms, phrases, and worldview over the years.',
+    q:'The son\'s unconscious adoption of his father\'s characteristics is best described as:',
+    opts:['Introjection','Identification','Compensation','Undoing'],
+    correct:1,
+    clue:'Unconscious adoption of the traits, mannerisms, values, and worldview of a specific significant person over time.',
+    rationale:'The man has unconsciously incorporated the characteristics of his father — his mannerisms, phrases, and worldview — into his own identity. This is Identification — unconsciously modeling oneself after a significant, emotionally important person. Introjection is a more primitive form where the person is "swallowed" wholesale without integration. Identification involves more selective, integrated incorporation.',
+    trap:'Introjection tempts because it involves taking someone "inside." The distinction: Identification is more integrated and selective — parts of the person are woven into the self. Introjection is more primitive — the whole person is absorbed uncritically.'
+  },
+  {
+    scenario:'A patient who struggles with reading due to a learning disability becomes an exceptionally skilled oral communicator, public speaker, and storyteller — consistently seeking out roles that don\'t require reading.',
+    q:'Which defense mechanism does this pattern demonstrate?',
+    opts:['Sublimation','Compensation','Identification','Rationalization'],
+    correct:1,
+    clue:'Excelling in an unrelated strength to offset a perceived weakness or limitation.',
+    rationale:'The patient has a specific area of perceived weakness (reading/learning disability) and has developed exceptional skill in a different domain (oral communication) to offset the deficit. This is Compensation — excelling somewhere else to address a real or perceived inadequacy. Sublimation would require an UNACCEPTABLE IMPULSE being redirected — there is no impulse here, only a response to a limitation.',
+    trap:'Sublimation is the most common error. No impulse = no sublimation. An adaptation to a WEAKNESS = Compensation.'
+  },
+  {
+    scenario:'A child who has been physically abused begins bullying younger children in the neighborhood, using the same methods and language used by his abuser.',
+    q:'Which defense mechanism best explains this behavior?',
+    opts:['Displacement','Identification','Introjection','Regression'],
+    correct:1,
+    clue:'Child adopts the ROLE, behavior, and characteristics of the person who has power over him.',
+    rationale:'The child is unconsciously adopting the characteristics, behavior, and methods of the threatening/powerful figure (the abuser) — this is Identification with the aggressor. By becoming like the powerful person, the child reduces his own anxiety about the threat. He has incorporated the abuser\'s methods into his own behavior. This is Identification (specifically identification with the aggressor).',
+    trap:'Displacement would have him take aggression OUT on smaller targets — which he does — but the deeper mechanism here is that he has adopted the abuser\'s IDENTITY and METHODS, not just redirected a feeling. That\'s Identification.'
+  },
+  {
+    scenario:'A patient who has expressed intrusive thoughts about harming her newborn is extremely distressed about these thoughts. After each thought, she kisses the baby three times, refolds all the blankets, and whispers "I love you" repeatedly.',
+    q:'The patient\'s kissing, refolding, and repeating rituals after each intrusive thought is best described as:',
+    opts:['Reaction Formation','Undoing','Altruism','Rationalization'],
+    correct:1,
+    clue:'Specific ritual performed immediately after a specific unacceptable thought — to symbolically neutralize or cancel it.',
+    rationale:'The patient performs specific ritualistic actions immediately after each unacceptable thought — specifically designed to negate or "undo" the thought\'s perceived psychological danger. The rituals are not a general expression of love; they are triggered by and responses to a specific thought. This is Undoing. This pattern is strongly associated with OCD. The patient\'s distress about the thoughts (ego-dystonic) confirms she does not want them.',
+    trap:'Reaction Formation would involve a CONTINUOUS pattern of expressing exaggerated love (not a triggered ritual). Undoing is EPISODIC and tied to a specific preceding thought or action.'
+  },
+  {
+    scenario:'A nursing student consciously decides not to worry about her upcoming licensing exam during a family dinner. She tells herself, "I will review my notes tomorrow morning — tonight I\'m going to be present for my family."',
+    q:'Which defense mechanism is the student demonstrating?',
+    opts:['Repression','Denial','Suppression','Intellectualization'],
+    correct:2,
+    clue:'"I will review tomorrow" — deliberate, conscious choice to temporarily set aside an anxiety-provoking thought.',
+    rationale:'The student is AWARE of the exam anxiety and is DELIBERATELY CHOOSING to postpone engagement with it until a specific future time. This is Suppression — the only conscious defense mechanism. It is adaptive here: she is not avoiding the exam preparation, just choosing an appropriate time to address it. Repression would be unconscious — she would have no awareness of choosing to set anything aside.',
+    trap:'This looks like Denial because she is not thinking about the exam. But Denial involves REJECTING a reality. Suppression involves acknowledging the reality and CONSCIOUSLY CHOOSING to postpone it. The key word is "will" — she plans to return to it.'
+  },
+  {
+    scenario:'During therapy, a client speaks about her abusive childhood using the language of attachment research, referencing "disorganized attachment patterns" and "intergenerational trauma cycles." She speaks clearly and knowledgeably but appears emotionally flat and disconnected throughout.',
+    q:'Which defense mechanism is operating?',
+    opts:['Suppression','Rationalization','Compensation','Intellectualization'],
+    correct:3,
+    clue:'Academic, clinical language about deeply personal trauma — complete emotional flatness during discussion.',
+    rationale:'The client is engaging with deeply personal, painful material but exclusively through an analytical, theoretical lens — using the language of research and psychology to maintain psychological distance from the emotional experience. The emotional flatness confirms the defense: she is thinking about the trauma but not FEELING it. This is Intellectualization. Rationalization would involve justifying a BEHAVIOR — she is not justifying anything.',
+    trap:'This looks like Rationalization because she\'s using sophisticated explanations. But Rationalization justifies BEHAVIOR. Intellectualization avoids FEELING a situation through analysis. She is analyzing her own experience to avoid the emotional impact of it.'
+  },
+  {
+    scenario:'A patient with cancer repeatedly tells everyone he is "completely at peace" with his diagnosis and "feels grateful for every day." However, he has refused to discuss advance directives, has avoided making a will, and becomes irritable when anyone mentions end-of-life topics.',
+    q:'The patient\'s declared peace combined with avoidance behaviors most likely suggests which mechanism?',
+    opts:['Humor — mature coping','Suppression — conscious postponement','Reaction Formation or Denial — expressed calm masking deeper distress','Altruism — transforming pain into purpose'],
+    correct:2,
+    clue:'Expressed peace + refusal to engage with end-of-life realities + irritability when topics arise = declared feeling likely masks the real one.',
+    rationale:'The patient declares peace and gratitude (positive) but consistently avoids all end-of-life planning (which would be necessary if he truly accepted his prognosis) and becomes irritable when the topic is raised. The behavioral evidence contradicts the expressed feeling. This suggests either Reaction Formation (expressing opposite of true anxiety) or Denial operating beneath a positive surface presentation. Either way, the behavioral pattern warrants gentle nursing exploration.',
+    trap:'Mature humor involves acknowledging the reality AND staying engaged with it. This patient is NOT engaging with end-of-life planning — he is avoiding it. That behavioral avoidance is the critical differentiating clue from true mature coping.'
+  },
+  {
+    scenario:'A client who has just received the "most adaptive" defense mechanism question asks: "Between these options — practicing yoga when anxious, boxing when angry, writing poetry about grief, and keeping anger in but acting passive-aggressively — which is most adaptive?"',
+    q:'Which response is MOST adaptive?',
+    opts:['Practicing yoga when anxious','Boxing when angry','Writing poetry about grief','Keeping anger inside but acting passive-aggressively'],
+    correct:2,
+    clue:'Which outlet TRANSFORMS an unacceptable emotion into a SOCIALLY VALUED, CONSTRUCTIVE creative product?',
+    rationale:'Writing poetry about grief = Sublimation — an unacceptable or overwhelming emotion (grief) is channeled into a socially valued, creative, constructive activity. This is the most adaptive of the options listed. Yoga is healthy coping but is not a defense mechanism per se. Boxing for anger could be Sublimation if structured therapeutically, but is less clearly transformative than creative work. Passive aggression is maladaptive.',
+    trap:'"Yoga when anxious" seems healthy and is — but it is relaxation/coping, not a defense mechanism transformation. NCLEX "most adaptive defense mechanism" questions look for Sublimation, Humor, or Altruism specifically.'
+  },
+  {
+    scenario:'Which client statement BEST demonstrates an understanding of the difference between repression and suppression following patient education?',
+    q:'',
+    opts:['"In repression, I choose to push the thought away. In suppression, it pushes itself away without me knowing."','"Repression happens without my awareness. Suppression is when I consciously decide to set something aside for now."','"Both repression and suppression involve completely forgetting something that happened."','"Suppression is more serious than repression because it involves active effort."'],
+    correct:1,
+    clue:'Only one option correctly identifies the CONSCIOUS vs UNCONSCIOUS distinction.',
+    rationale:'"Repression happens without my awareness. Suppression is when I consciously decide to set something aside for now." This is the correct and complete distinction. Repression = unconscious, automatic. Suppression = conscious, deliberate, temporary postponement. Option A has them reversed. Option C is incorrect — suppression preserves access to the memory. Option D is incorrect — suppression is not more serious.',
+    trap:'Many students reverse these. Remember: Suppression = Someone Purposefully pressing PAUSE. Repression = the material is locked away without the person knowing.'
+  },
+  {
+    scenario:'A client in the ED suddenly cannot move her legs after learning that her father has died. Neurological examination, MRI spine, and nerve conduction studies are all completely normal.',
+    q:'The nurse understands that the client\'s inability to move her legs most likely represents:',
+    opts:['Malingering and should be reported to security','Conversion, which is unconscious and the symptom is genuinely real to the patient','Somatization, requiring a psychiatric referral for multiple symptom management','Regression to a state of helplessness in response to grief'],
+    correct:1,
+    clue:'Specific neurological symptom + acute emotional stressor (father\'s death) + completely normal workup.',
+    rationale:'The client has developed a specific neurological symptom (paraplegia) in immediate temporal connection with a devastating emotional stressor (father\'s death) with a completely normal workup. This is Conversion — psychological conflict or overwhelming emotion expressed as a specific neurological symptom. CRITICALLY: The symptom is NOT voluntary. It is real to the patient. The nurse must not suggest the patient is "faking." Somatization involves multiple diffuse chronic symptoms — not an acute single neurological event.',
+    trap:'Malingering is the most dangerous incorrect answer here. Conversion is UNCONSCIOUS — the patient is not faking. Suggesting malingering is both clinically incorrect and potentially harmful to the nurse-patient relationship and to the patient\'s care.'
+  },
+  {
+    scenario:'A nursing instructor is teaching about splitting. A student asks: "How is splitting different from just being moody?"',
+    q:'Which explanation by the instructor is MOST accurate?',
+    opts:['"Splitting is just more severe moodiness — it\'s the same thing but more extreme."','"In splitting, the person\'s own emotional state shifts dramatically. In moodiness, their perception of a specific person reverses completely."','"In splitting, the person\'s PERCEPTION OF A SPECIFIC OTHER PERSON reverses completely between all-good and all-bad, not just their own mood."','"Splitting only occurs in patients who have been diagnosed with BPD — it cannot occur in other conditions."'],
+    correct:2,
+    clue:'Splitting involves polar perceptions of ANOTHER PERSON — not just the speaker\'s own mood.',
+    rationale:'The key distinction is precisely stated in option C: Splitting involves a complete reversal in how a SPECIFIC OTHER PERSON is perceived — from entirely idealized to entirely devalued (or vice versa). Normal moodiness involves shifts in the person\'s own emotional state. In Splitting, the PERCEPTION of someone else flips — the same nurse who was "perfect" yesterday is "evil" today without that nurse having done anything different.',
+    trap:'Option B has the descriptions REVERSED. Option D is incorrect — splitting can be observed in contexts beyond formal BPD diagnosis, though it is most associated with it. The key feature is the perceptual reversal about another person.'
+  }
+];
+
+// ═══════════════════════════════════
+// CASE STUDIES (15)
+// ═══════════════════════════════════
+const CASES = [
+  {
+    num:1, setting:'Medical-Surgical Unit', dm:'Denial',
+    patient:'Mr. Okafor, 56, admitted after myocardial infarction',
+    bg:'Mr. Okafor had a serious MI 2 days ago. His cardiologist has recommended cardiac rehab, smoking cessation, a low-sodium diet, and stress reduction. When the nurse enters to provide discharge education, he waves her away.',
+    quote:'You are wasting your time. I have known plenty of men who had these little "heart episodes" and went back to their normal lives without any of this fuss. My grandfather smoked until he was 90. I will be back to my regular routine by next week.',
+    q:'Which priority nursing assessment should the nurse make?',
+    opts:['Assess Mr. Okafor\'s knowledge of low-sodium diet','Assess whether the denial is preventing adherence to a life-saving treatment plan','Immediately call the cardiologist about the patient\'s attitude','Document refusal of education and move on'],
+    correct:1,
+    rationale:'Denial is a normal and even protective response in the acute phase after a serious diagnosis. However, the nursing priority is to assess whether the denial is maladaptive — specifically, whether it is preventing the patient from following a treatment plan essential to his survival. This assessment guides all subsequent interventions. Confronting denial aggressively in the acute phase often strengthens resistance.',
+    nurseShould:'Meet the patient where he is. Don\'t aggressively confront the denial. Acknowledge his experience. Introduce information at his pace. Ask what he is willing to hear.',
+    nurseAvoid:'"You had a heart attack and could die if you don\'t follow these instructions." Abrupt reality-confrontation without rapport causes shutdown.',
+    therapeutic:'"I can hear this feels overwhelming. What has the past couple of days been like for you?"'
+  },
+  {
+    num:2, setting:'Psychiatric Inpatient Unit', dm:'Projection',
+    patient:'Ms. Vega, 31, admitted with interpersonal difficulties and anxiety',
+    bg:'Ms. Vega has been on the unit for 3 days. She has become increasingly critical of the staff, accusing specific nurses of "talking about her behind her back," "watching her judgmentally," and "not wanting her to get better." Staff report no unusual interactions with her.',
+    quote:'I know you all talk about me when I am not in the room. I can feel how much you dislike me when you walk in. You want me to fail.',
+    q:'Which nursing response best demonstrates understanding of projection?',
+    opts:['"Ms. Vega, I want to assure you that none of the staff dislikes you."','"Ms. Vega, I notice you\'re feeling very watched and judged right now. Can you tell me more about what that feels like?"','Document the paranoia and notify the psychiatrist about possible psychosis immediately.','"The other nurses may have their own attitudes, but I personally value you as a patient."'],
+    correct:1,
+    rationale:'The therapeutically correct response acknowledges the FEELING without confirming or denying the projected content. Saying "none of the staff dislikes you" argues against the patient\'s perception — confronting the projection directly and typically strengthening it. The correct response validates her emotional experience without reinforcing the belief that the staff actually dislikes her, and opens space for exploration.',
+    nurseShould:'Explore the feeling without arguing about the content. Understand that the hostility she attributes to staff may actually be her own.',
+    nurseAvoid:'Arguing about who said what. Defending the staff. Confirming the perceptions of hostility.',
+    therapeutic:'"I hear that you feel very uncomfortable here right now. Tell me what it\'s been like for you since you arrived."'
+  },
+  {
+    num:3, setting:'Oncology Outpatient Clinic', dm:'Intellectualization',
+    patient:'Dr. Patel, 51, a physician diagnosed with pancreatic cancer',
+    bg:'Dr. Patel is meeting with his oncologist and nurse navigator. He has reviewed every published study. He has spoken for 15 minutes about survival statistics, clinical trial eligibility, and treatment modality research using technical language throughout. His wife sits beside him, quietly wiping her eyes. He has not looked at her.',
+    quote:'The 5-year survival rate for stage III pancreatic cancer is approximately 12-15% in recent cohort data. However, with FOLFIRINOX regimens, some centers are reporting improved outcomes in patients with good performance status. I would like to review my eligibility criteria for the Phase II trials currently recruiting.',
+    q:'The nurse recognizes intellectualization. Which response is most therapeutic?',
+    opts:['Match his level of engagement by providing detailed clinical information','Ask gently, "Dr. Patel, how are you feeling emotionally about all of this?"','Redirect him to his wife: "Your wife seems very upset right now."','Allow him to continue and offer to print the studies he references'],
+    correct:1,
+    rationale:'The most therapeutic response gently opens the door to the emotional experience that intellectualization is keeping at bay. Asking directly how he is feeling emotionally acknowledges that there is an emotional dimension that has not yet been accessed — without confronting or stripping away the defense. Matching his clinical framing reinforces the defense. Redirecting to his wife may shame him.',
+    nurseShould:'Gently invite him to connect with the emotional reality at whatever pace he can tolerate.',
+    nurseAvoid:'Challenging the research or telling him statistics are not important. Forcing emotion before the patient is ready.',
+    therapeutic:'"You clearly know so much about this condition. And I also wonder — how are you, as a person, sitting with this news right now?"'
+  },
+  {
+    num:4, setting:'Substance Use Recovery Program', dm:'Rationalization',
+    patient:'Marcus, 41, in outpatient treatment for alcohol use disorder',
+    bg:'Marcus has been in outpatient treatment for 3 months. Last week, he drank on 4 consecutive days. He comes to his session appearing defensive.',
+    quote:'Look, it was just a few drinks. My sister\'s wedding was incredibly stressful — any normal person would have a few drinks at a family event. This is nothing like what I used to do. I was completely functional the entire week. The whole point of treatment is to learn to live a normal life, isn\'t it?',
+    q:'Marcus\'s response best illustrates which mechanism, and what should the nurse assess next?',
+    opts:['Denial — assess for complete rejection of the drinking episode','Rationalization — assess how rationalization is preventing acknowledgment of relapse risk','Minimization — assess the exact quantity of drinks','Suppression — assess whether Marcus is choosing to avoid his feelings'],
+    correct:1,
+    rationale:'Marcus acknowledges the drinking occurred (eliminating denial). He acknowledges there may be a concern ("nothing like what I used to do" implies awareness). He then provides a series of logical-sounding justifications: wedding stress, normal-person comparison, functional behavior, purpose of treatment. These are rationalizations — plausible-sounding reasons that justify the relapse without examining patterns or risks.',
+    nurseShould:'Explore the justifications with curiosity rather than confrontation. Examine what emotional function the explanations serve.',
+    nurseAvoid:'"You relapsed and that is a serious problem." Direct confrontation without rapport often deepens rationalization.',
+    therapeutic:'"Help me understand — when you think back to those four days, what else was going on for you beyond the wedding itself?"'
+  },
+  {
+    num:5, setting:'Pediatric Unit', dm:'Regression',
+    patient:'Aiden, 10, post-appendectomy',
+    bg:'Aiden is post-op day 1. He had been a mature, independent 10-year-old by all accounts. Since admission, he has been sucking his thumb (which he stopped at age 4), insisting a nurse stay in the room at all times, crying when the TV remote is moved, and refusing to decide anything about meals or activities.',
+    quote:'I want my mom. Don\'t go. You have to stay right here. (resumes thumb-sucking, pulls blanket over head)',
+    q:'The nurse recognizes regression. Which intervention is most appropriate?',
+    opts:['Firmly explain that Aiden is 10 years old and capable of managing on his own','Arrange for maximum parent presence, offer comfort objects, and provide a calm predictable routine','Consult pediatric psychiatry for evaluation of the regressive behavior','Ignore the behavior and focus solely on his physical recovery'],
+    correct:1,
+    rationale:'Regression in a hospitalized child is expected and adaptive — a temporary retreat under the stress of a frightening, painful, unfamiliar situation. The nursing priority is to SUPPORT the regressed behavior rather than shame or correct it, while providing the conditions that allow Aiden to return to his baseline. Parent presence, comfort objects, and predictable routine address the stressors driving the regression. Shaming a frightened child is developmentally inappropriate and therapeutically harmful.',
+    nurseShould:'Accept the regressed behavior without judgment. Support with presence, comfort, and predictability.',
+    nurseAvoid:'Telling Aiden to "act his age." Isolating or correcting the childlike behavior.',
+    therapeutic:'"I\'m going to stay for a little while. Would you like to hold this? Let\'s call your mom together right now."'
+  },
+  {
+    num:6, setting:'Emergency Department', dm:'Reaction Formation',
+    patient:'Diane, 44, notified that her mother died in the ED',
+    bg:'Diane arrived at the ED just after her mother was pronounced dead. The physician informs her. Within 3 minutes, Diane is at the nurses\' station asking whether there are volunteer opportunities and offering to straighten the waiting room.',
+    quote:'She had a good long life. Is there anything I can do to help here? I noticed the waiting area could really use some organizing. I want to keep busy and be useful.',
+    q:'The nurse should recognize Diane\'s behavior as which defense mechanism?',
+    opts:['Altruism — healthy adaptive response to acute grief','Reaction Formation — overwhelming grief converted into its functional opposite','Intellectualization — managing grief analytically','Suppression — consciously choosing to delay grief'],
+    correct:1,
+    rationale:'Within MINUTES of receiving devastating news, Diane pivots to activity, helpfulness, and apparent calm composure. The intensity and immediacy suggest Reaction Formation — the overwhelming grief and shock are converted almost instantly into their functional opposite: busyness, usefulness, composure. Altruism involves genuine, sustained purposeful service with satisfaction — not an immediate escape into activity hours after a death notification.',
+    nurseShould:'Gently ensure Diane has support available. Name what happened without rushing her to feel it.',
+    nurseAvoid:'Redirecting her to the bedside before she is ready. Stripping away the protective response in the acute moment.',
+    therapeutic:'"Diane, I am so sorry about your mother. There is no rush to do anything right now. Is there someone I can call to be with you?"'
+  },
+  {
+    num:7, setting:'NICU Family Waiting Area', dm:'Displacement',
+    patient:'Robert, 34, father of a 28-week premature infant on ventilator',
+    bg:'Robert\'s wife delivered at 28 weeks. The infant is in the NICU on a ventilator. Robert has been visiting daily. Today he arrives and immediately finds fault with everything — the nurse\'s charting style, the thermostat setting, the position of equipment.',
+    quote:'Why isn\'t this warmer set at the precise right temperature? And why is that cable on THIS side? Don\'t you people know what you\'re doing in here? This is completely unacceptable.',
+    q:'Which response best demonstrates nursing understanding of displacement?',
+    opts:['"Sir, if you cannot remain civil, you will need to leave the unit."','"I can see you\'re upset about several things today. How is your baby doing, and how are you holding up?"','"I understand your frustration. All your equipment concerns will be documented."','"Everything is in its correct place — these are the protocols we follow."'],
+    correct:1,
+    rationale:'Robert\'s anger about equipment and procedures is displaced — the real source of his overwhelming feelings is helplessness, fear, and grief related to his premature infant\'s critical condition. The correct response recognizes this and redirects toward the real source (his baby, his wellbeing), opening space for the real feeling to emerge safely. Arguing about equipment validates the displaced content. Threatening to remove him escalates without compassion.',
+    nurseShould:'See past the displaced content to the real feeling. Offer space for the real emotion to emerge safely.',
+    nurseAvoid:'Arguing about protocols. Threatening consequences for displaced anger without offering compassion first.',
+    therapeutic:'"I can hear how difficult this is right now. This is an incredibly scary time. How can I support you?"'
+  },
+  {
+    num:8, setting:'Psychiatric Outpatient Clinic', dm:'Undoing',
+    patient:'Elena, 27, with OCD-related features',
+    bg:'Elena is in therapy for intrusive thoughts about harming her baby. After each intrusive thought, she immediately kisses the baby three times, refolds all blankets, and whispers "I love you" 10 times. She is extremely distressed by the thoughts themselves.',
+    quote:'I would never hurt her. But whenever I have the thought, I have to do the rituals right away — or I feel certain something terrible will happen to her.',
+    q:'Elena\'s kissing, refolding, and repeating rituals after the intrusive thoughts is an example of:',
+    opts:['Reaction Formation — expressing love as the opposite of the hostile thought','Undoing — ritualistic actions performed to neutralize a specific unacceptable thought','Altruism — caring for the baby to cope with distress','Rationalization — providing a logical reason for the loving behavior'],
+    correct:1,
+    rationale:'Elena performs specific, ritualistic actions immediately after each unacceptable thought — designed to symbolically neutralize or "cancel" the thought\'s perceived danger. The rituals are not general expressions of love; they are specific responses to specific thoughts. This is Undoing. This pattern is strongly associated with OCD. The nurse should understand that intrusive thoughts are ego-dystonic (Elena doesn\'t want them) and are not predictive of behavior.',
+    nurseShould:'Validate that the thoughts are distressing because she loves her baby. Reassure that ego-dystonic intrusive thoughts are common and not evidence of intent.',
+    nurseAvoid:'Expressing alarm about the intrusive thoughts in a way that confirms Elena\'s fears or implies danger.',
+    therapeutic:'"The fact that these thoughts distress you so deeply tells me how much you love your baby. These kinds of intrusive thoughts are actually very common. Let\'s talk about what they mean — and don\'t mean."'
+  },
+  {
+    num:9, setting:'Infertility Clinic', dm:'Compensation',
+    patient:'Nora, 38, experiencing secondary infertility for 3 years',
+    bg:'Nora cannot conceive a second child. She has become obsessively invested in being the "perfect mother" to her existing 5-year-old — enrolling her in multiple activities, researching optimal nutrition intensively, and tracking developmental milestones with precision.',
+    quote:'I can\'t control what\'s happening with the fertility, but I can make sure she has every possible advantage. Her pediatrician said she is in the 99th percentile for everything. I manage everything perfectly for her.',
+    q:'Nora\'s response to infertility is best described as:',
+    opts:['Rationalization — finding logical reasons for focusing on her daughter','Compensation — excelling in mothering the existing child to offset the failure of conceiving another','Displacement — redirecting fertility frustration toward her daughter\'s development','Altruism — dedicating herself to her daughter\'s wellbeing'],
+    correct:1,
+    rationale:'Nora has a domain of perceived failure and lack of control (infertility). She compensates by intensifying her investment in a domain where she CAN excel (parenting). This is Compensation — overachievement in one area to address a perceived inadequacy in another. The connection between the infertility (inadequacy) and the intensified excellence in parenting (compensation) defines the mechanism.',
+    nurseShould:'Acknowledge her exceptional efforts as a mother while gently exploring the grief of the infertility journey.',
+    nurseAvoid:'Focusing only on the compensatory parenting without acknowledging the underlying grief.',
+    therapeutic:'"The love you pour into your daughter is so evident. And I also wonder — how are you doing with all the weight you\'re carrying around the fertility journey?"'
+  },
+  {
+    num:10, setting:'Inpatient Behavioral Health', dm:'Splitting',
+    patient:'Jordan, 24, admitted with emotional dysregulation',
+    bg:'Jordan has been on the unit for 5 days. Yesterday, Jordan told the social worker: "Nurse Ana is the most compassionate nurse I have ever had — she truly cares about me unlike anyone else." Today Jordan tells the charge nurse: "Nurse Ana is completely incompetent and has been making terrible decisions. She doesn\'t care about patients at all."',
+    q:'The charge nurse recognizes splitting. Which response is the team\'s priority?',
+    opts:['Transfer Nurse Ana off Jordan\'s case to reduce conflict','Confront Jordan about the inaccuracy of the changing perceptions','Maintain a consistent, unified team approach and avoid reinforcing the split','Schedule extra one-on-one time with Nurse Ana to rebuild the relationship'],
+    correct:2,
+    rationale:'Splitting requires a consistent, unified team approach. Reinforcing the split — through transfer (validating that Ana was a problem), confrontation (arguing about perceptions), or special accommodations (reinforcing the idealization) — worsens the pattern. The entire team must communicate consistently and respond uniformly without taking sides or adjusting behavior based on whether Jordan is idealizing or devaluing.',
+    nurseShould:'Present a unified, consistent front. Team members do not take sides or compete for the patient\'s favor.',
+    nurseAvoid:'Being drawn into the split. Sharing the patient\'s negative view of colleagues. Defending or attacking in response to the split.',
+    therapeutic:'Team communication: Brief all staff on the presentation. Use consistent language, consistent boundaries, consistent care regardless of which "side" of the split the patient is in.'
+  },
+  {
+    num:11, setting:'Grief Counseling', dm:'Humor (Mature Defense)',
+    patient:'Winston, 69, terminally ill with lung cancer',
+    bg:'Winston was diagnosed with stage IV lung cancer 4 months ago. He continues to attend his sessions with consistent dry, warm humor about his situation. He is also fully compliant with treatment, has completed advance directives, is engaged in a meaningful bucket list travel plan, and has had difficult but important conversations with his adult children.',
+    quote:'"I told my doctor to put on the death certificate that I died of great taste — at least I smoked the expensive ones." (warm laughter)',
+    q:'Winston\'s use of humor in this context is best interpreted as:',
+    opts:['Denial — using humor to avoid accepting mortality','Maladaptive — requires therapeutic confrontation','An adaptive, mature defense mechanism — should be supported','Minimization — making light of a serious illness'],
+    correct:2,
+    rationale:'Winston\'s humor coexists with FULL engagement with his terminal reality — advance directives, treatment compliance, meaningful planning, important family conversations. The humor provides emotional relief and connection without avoiding the truth. This is the adaptive use of Humor as a mature defense mechanism. No therapeutic confrontation is indicated — his coping is healthy and functional.',
+    nurseShould:'Validate the humor as healthy coping. Allow it to coexist with the seriousness of his situation.',
+    nurseAvoid:'Treating the humor as avoidance. Attempting to make him "access his grief" if he is clearly engaging with reality in other ways.',
+    therapeutic:'"That is a good one. And I can tell you\'re someone who knows how to carry hard things with some lightness. How are you doing with all of it, really?"'
+  },
+  {
+    num:12, setting:'Trauma-Informed Care Setting', dm:'Dissociation',
+    patient:'Priya, 25, domestic violence survivor',
+    bg:'Priya is being examined following a domestic violence incident. During the examination, the nurse notices Priya has become very quiet, stops responding, her eyes become glassy, and she stares at a fixed point for 30–40 seconds.',
+    quote:'(After the episode ends) "Sorry. I do that sometimes. It\'s like I go somewhere else entirely. I don\'t know where."',
+    q:'The nurse recognizes a dissociative episode. Which response is most appropriate?',
+    opts:['Immediately call for a psychiatric consult for an acute psychotic episode','Continue the examination — she has returned to baseline','Use grounding techniques: "Can you feel your feet on the floor? Tell me 5 things you can see."','Document the episode and ask her what she was thinking about during it'],
+    correct:2,
+    rationale:'The correct priority response is grounding techniques to help Priya reconnect with the present moment. Grounding (sensory anchoring) is the evidence-based first response to dissociative episodes in trauma survivors. Continuing the examination without acknowledgment misses the therapeutic opportunity and may re-trigger. A psychiatric consult for psychosis is incorrect — this is a recognized trauma response, not a psychotic episode.',
+    nurseShould:'Use grounding techniques. Acknowledge the episode kindly. Slow down. Inform her about dissociation in accessible language.',
+    nurseAvoid:'Continuing without acknowledgment. Demanding she "stay present" without providing support. Labeling it as psychosis.',
+    therapeutic:'"I noticed you went somewhere for a moment — that happens sometimes. It\'s your mind\'s way of protecting you. Can you feel your feet on the floor? Tell me five things you can see right now in this room."'
+  },
+  {
+    num:13, setting:'Eating Disorder Recovery Program', dm:'Reaction Formation + Passive Aggression',
+    patient:'Lily, 20, with anorexia nervosa in inpatient treatment',
+    bg:'Lily has been in the program 4 weeks. She participates cheerfully, decorates cards for kitchen staff, tells everyone she\'s "so grateful for recovery," and insists she loves the food. However, she has been caught exercising secretly at night, and her weight has not increased as expected.',
+    quote:'"I love being here. I feel so supported and I just want to eat everything and get better. This is honestly the best experience of my life!"',
+    q:'Lily\'s behavior demonstrates which combination of defense mechanisms?',
+    opts:['Sublimation and Compensation','Reaction Formation + Passive Aggression','Altruism and Humor','Denial and Regression'],
+    correct:1,
+    rationale:'Two mechanisms are operating. The exaggerated positivity about a program that requires her to do something profoundly anxiety-provoking (eat and gain weight) represents Reaction Formation — overcompensating positive expression masking real ambivalence and fear. The covert nighttime exercise represents Passive Aggression — apparent compliance with behavior that indirectly sabotages the treatment without direct confrontation. This combination is clinically significant in eating disorders.',
+    nurseShould:'Monitor behavioral indicators (weight, vitals, exercise behavior) alongside expressed affect. Recognize that excessive positivity about recovery in eating disorders can mask danger.',
+    nurseAvoid:'Taking the cheerful presentation at face value. Reducing monitoring because the patient "seems to be doing so well."',
+    therapeutic:'Engage with genuine curiosity: "I notice you seem very positive about everything here. I\'m genuinely curious — what\'s the hardest part for you right now?"'
+  },
+  {
+    num:14, setting:'Combat Veterans\' PTSD Program', dm:'Repression + Conversion',
+    patient:'Captain Torres, 44, combat veteran',
+    bg:'Captain Torres entered a PTSD treatment program. He reports having "no real memories" of certain combat engagements despite records confirming his presence. He has also developed intermittent blindness in his right eye that began when he started therapy and threatened to surface traumatic material.',
+    quote:'"I just can\'t see on this side sometimes. And I honestly don\'t remember most of what happened over there — my mind just goes completely blank."',
+    q:'Captain Torres\'s symptoms are best explained by:',
+    opts:['Dissociation only — detachment from identity explains both symptoms','Repression for the memory gaps and Conversion for the intermittent blindness','Malingering — he is fabricating symptoms to avoid therapy','Minimization — he is downplaying his combat experiences'],
+    correct:1,
+    rationale:'Two distinct defense mechanisms are operating together. The inability to recall specific combat engagements despite confirmed presence = Repression (unconscious exclusion of overwhelming trauma from awareness). The intermittent blindness without organic cause that developed when therapy threatened emergence of buried material = Conversion (psychological conflict expressed as a specific neurological symptom). The timing of the vision symptoms (onset with therapy) supports the conversion hypothesis.',
+    nurseShould:'Recognize and validate both symptoms as real experiences. Understand that the blindness is not voluntary. Work within a trauma-informed framework.',
+    nurseAvoid:'Suggesting he is "making up" the blindness. Rapidly confronting repressed material without therapeutic support.',
+    therapeutic:'"Both of these experiences — the memory gaps and what happens with your vision — are real responses to what you\'ve carried. Your mind has been protecting you in powerful ways. We\'ll work through this at a pace that feels manageable."'
+  },
+  {
+    num:15, setting:'Cancer Survivor Volunteer Program', dm:'Altruism',
+    patient:'Patricia, 59, breast cancer survivor 2 years in remission',
+    bg:'Patricia completed chemotherapy and radiation 2 years ago. She now spends 20 hours per week visiting newly diagnosed cancer patients, has developed a chemotherapy support guide, and is pursuing oncology social work certification. She reports never feeling more purposeful.',
+    quote:'"Going through cancer was the hardest thing I\'ve ever done. Now I feel like everything I went through has a meaning — I can help women not feel as alone as I did."',
+    q:'Patricia\'s coping strategy is best described as which defense mechanism, and how should the nurse interpret it?',
+    opts:['Sublimation — channeling cancer-related stress into professional activities','Altruism — using painful experience to help others; this is healthy and should be supported','Reaction Formation — excessive positivity masking unresolved grief about having had cancer','Compensation — overachieving to make up for the time lost during illness'],
+    correct:1,
+    rationale:'Patricia is experiencing the textbook definition of Altruism as a mature defense — she has experienced significant personal suffering and is channeling that pain into meaningful service to others in the same situation, finding genuine purpose and satisfaction. This is healthy coping at the mature end of the spectrum. The nurse should recognize and validate it. Sublimation involves redirecting an UNACCEPTABLE IMPULSE — Patricia is redirecting SUFFERING, which is Altruism\'s driver.',
+    nurseShould:'Validate the meaning-making. Support the volunteer activities. Ensure Patricia also has access to her own emotional support.',
+    nurseAvoid:'Pathologizing the altruism as avoidance. Suggesting she isn\'t "really" over the cancer.',
+    therapeutic:'"What you\'ve built out of what you went through is remarkable. And how are YOU doing in all of this — do you have your own support too?"'
+  }
+];
+
+// ═══════════════════════════════════
+// MEMORY TRICKS (18)
+// ═══════════════════════════════════
+const MNEMONICS = [
+  {dm:'Denial',emoji:'🚫',word:'DELETE',lines:['D — Delete reality','E — Entirely rejects the fact','L — Lies to itself (unconsciously)','E — Evidence is dismissed','T — Truth is blocked','E — Everything is "fine"'],note:'Press DELETE on reality. The person acts as though a painful fact simply does not exist. Zero acknowledgment.'},
+  {dm:'Repression',emoji:'🔒',word:'LOCK & LOSE THE KEY',lines:['The mind LOCKS away the memory','Then LOSES the key','The person can\'t find it...','Because they don\'t know it\'s locked','No awareness = Repression'],note:'Unlike suppression where you choose to set it aside, repression removes the material from awareness entirely — the person has no idea it\'s gone.'},
+  {dm:'Suppression',emoji:'🤐',word:'PAUSE BUTTON',lines:['Someone Purposefully Pressing PAUSE','= Suppression','The person KNOWS they\'re doing it','The feeling is parked, not gone','They plan to return to it'],note:'This is the ONLY conscious defense mechanism. The person deliberately sets the feeling aside. "I\'ll deal with this later" = suppression every time.'},
+  {dm:'Projection',emoji:'📽️',word:'PROJECTOR SCREEN',lines:['YOU project YOUR movie','Onto SOMEONE ELSE\'S screen','Your feeling → their attribute','You see YOUR hostility as THEIRS','"You\'re angry" = I\'m angry'],note:'Imagine a movie projector. You are the projector. You put YOUR feeling onto someone else\'s screen. They appear to have your emotion.'},
+  {dm:'Displacement',emoji:'🎯',word:'WRONG ADDRESS',lines:['Same PACKAGE (feeling)','Wrong DELIVERY ADDRESS','Anger at boss → yells at dog','Same feeling, different recipient','Still owns the feeling'],note:'Delivered to the wrong address. The emotional package is correct — it just went to the wrong destination. The person still OWNS the feeling.'},
+  {dm:'Regression',emoji:'🍼',word:'REWIND',lines:['Stress hits → REWIND','Back to an earlier version','Adult acts like a child','New + stress-triggered = key','Resolves when stressor resolves'],note:'"Completely unlike him/her" is the NCLEX clue. Regression is always NEW behavior for that person, triggered by current stress.'},
+  {dm:'Rationalization',emoji:'🧮',word:'RAT-LOGIC',lines:['RAT-ional-ization','= Making things sound RATionally OK','Like a defense attorney','Excuse after the fact','Protects self-image'],note:'"Sour grapes" is the classic rationalization pattern — reframing a loss as something that wasn\'t really wanted anyway. The reason sounds logical but doesn\'t fully hold up.'},
+  {dm:'Reaction Formation',emoji:'🔁',word:'FLIP THE COIN',lines:['Real feeling = HEADS','Reaction Formation = TAILS','The opposite is expressed','Often exaggerated / intense','Visible tension reveals truth'],note:'Over-the-top positive expression toward someone you likely resent. The disproportionate intensity is the clue. Look for visible tension contradicting the stated feeling.'},
+  {dm:'Sublimation',emoji:'🎨',word:'SUBLIME',lines:['The feeling is SUBLIMated','Into something SUBLIME','Elevated, valued, constructive','Impulse → art/sport/work','Most adaptive of redirecting defenses'],note:'When NCLEX asks "most adaptive?" — sublimation, humor, and altruism are almost always the answer. Sublimation transforms the ENERGY of an unacceptable impulse into something the world benefits from.'},
+  {dm:'Conversion',emoji:'🦯',word:'CONVERT',lines:['Conflict is conVERTED','Into a physical symptom','Specific neurological finding','Identifiable stressor triggered it','Normal workup = the clue'],note:'Specific + Neurological + Stressor + Normal Workup = Conversion. NOT malingering (conscious). NOT somatization (multiple/chronic). Conversion is dramatic, specific, triggered.'},
+  {dm:'Dissociation',emoji:'🌫️',word:'SELF SEPARATES',lines:['The Self Separates','From the experience','"Watching from outside myself"','Detachment from identity/reality','Trauma context is common'],note:'"I was there but I wasn\'t really there." The person remembers the event — they just experienced it from outside themselves. That detachment from self is the hallmark of dissociation vs. repression.'},
+  {dm:'Compensation',emoji:'🏆',word:'BONUS PAYMENT',lines:['A payment made to cover a LOSS','Excel in X to cover deficit in Y','Specific weakness + exceptional strength elsewhere','Not about impulse (that\'s sublimation)','About perceived INADEQUACY'],note:'No unacceptable impulse = not sublimation. A response to WEAKNESS = compensation. Always ask: Is there an identified deficit that the achievement is compensating for?'},
+  {dm:'Undoing',emoji:'↩️',word:'CTRL + Z',lines:['Ctrl+Z in real life','Undo the thought or action','Ritualistic, specific, excessive','Linked to specific guilt-producing event','Often OCD-adjacent'],note:'The behavior is disproportionate to the offense. A phone call to say "you\'re wonderful" right after a harsh thought. Flowers after an outburst. The ritual\'s job is to erase the psychological impact of a specific event.'},
+  {dm:'Intellectualization',emoji:'🔭',word:'HEAD ONLY',lines:['Stays in the HEAD','Avoids the HEART','Clinical language = emotional distance','Analysis instead of feeling','No excuse-making (that\'s Rationalization)'],note:'"Information instead of feeling." The person is fully engaged with the TOPIC — they just process it exclusively through their intellect. No visible emotion = the clue.'},
+  {dm:'Identification',emoji:'🪞',word:'MIRROR',lines:['Unconsciously MIRRORS another person','Adopts their values, traits, identity','Motivated by admiration or fear','Unconscious — not deliberate mimicry','Woven into self over time'],note:'Identification is deep — the person has incorporated another\'s values and identity, not just their surface behaviors. Look for significant resemblance to a specific, emotionally important figure.'},
+  {dm:'Splitting',emoji:'⚡',word:'LIGHT SWITCH',lines:['Never a dimmer — only a light switch','ALL ON = Idealization','ALL OFF = Devaluation','Sudden complete reversal','No middle ground — ever'],note:'"Best nurse ever" to "completely incompetent" overnight. The switch flips completely. This is not moodiness — it is a complete reversal in PERCEPTION of a specific other person.'},
+  {dm:'Minimization',emoji:'📉',word:'SHRINK RAY',lines:['Acknowledge it... then fire the SHRINK RAY','Yes it EXISTS — but it\'s TINY','"Just a little heart thing"','Not the same as denial','Partial acknowledgment is the key'],note:'If they said it exists → not denial. The shrink ray has fired. "Yes, but it\'s nothing serious" = minimization every time. One word acknowledgment prevents it from being denial.'},
+  {dm:'Altruism',emoji:'🤝',word:'PAIN → PURPOSE',lines:['Personal PAIN','Transformed into PURPOSE','Helping others in the same situation','Genuine satisfaction = mature defense','Not sublimation (that\'s about impulse)'],note:'Suffering becomes the fuel for service. Altruism and Sublimation are both mature and constructive — but Altruism is driven by GRIEF/PAIN and directed at OTHERS IN SIMILAR SITUATIONS. Sublimation channels IMPULSES.'}
+];
+
+// ═══════════════════════════════════
+// QUICK QUIZ (35)
+// ═══════════════════════════════════
+const QUIZ_Q = [
+  {q:'A patient refuses to believe her cancer diagnosis despite positive biopsy results. She says the lab made a mistake. This is:',opts:['Rationalization','Minimization','Denial','Suppression'],correct:2,r:'Complete rejection of the reality with no acknowledgment = Denial.'},
+  {q:'A nurse consciously decides not to think about her sick parent during her shift, planning to call after work. This is:',opts:['Repression','Denial','Conversion','Suppression'],correct:3,r:'Conscious, deliberate postponement = Suppression — the only conscious defense.'},
+  {q:'A man cannot recall witnessing an accident despite being confirmed present and conscious. He has no awareness of the memory gap. This is:',opts:['Suppression','Dissociation','Repression','Minimization'],correct:2,r:'Unconscious exclusion of traumatic content — person unaware of the gap = Repression.'},
+  {q:'A nurse yells at her partner over dinner after a conflict-filled day with her supervisor. This is:',opts:['Projection','Displacement','Passive Aggression','Reaction Formation'],correct:1,r:'Same anger, different (safer) target = Displacement. The nurse still owns the feeling.'},
+  {q:'A patient accuses the nursing staff of "always judging" her. Staff report she is the only one expressing hostility. This is:',opts:['Displacement','Splitting','Projection','Rationalization'],correct:2,r:'Attributing her own judgmental feelings to the staff = Projection.'},
+  {q:'Which defense mechanism is considered MOST adaptive?',opts:['Denial','Regression','Displacement','Sublimation'],correct:3,r:'Sublimation channels unacceptable impulses into constructive, valued activities = most adaptive.'},
+  {q:'A previously independent 40-year-old becomes clingy, cries when nurses leave, and refuses all decisions after hospital admission. Family says "completely unlike him." This is:',opts:['Dependency','Regression','Denial','Passive Aggression'],correct:1,r:'NEW stress-triggered return to earlier developmental behavior = Regression.'},
+  {q:'A patient who missed dialysis says: "Missing one session doesn\'t really matter — the research on this is actually mixed." This is:',opts:['Intellectualization','Denial','Rationalization','Suppression'],correct:2,r:'Logical-sounding excuse to justify missing treatment = Rationalization.'},
+  {q:'A widower discusses the cardiovascular mechanisms of his wife\'s death calmly, quoting research. No emotional expression visible. This is:',opts:['Suppression','Denial','Projection','Intellectualization'],correct:3,r:'Clinical, analytical engagement with emotional topic — no visible feeling = Intellectualization.'},
+  {q:'A mother who resents her child volunteers for every school activity and tells everyone her child is the center of her world. She appears tense at child-related events. This is:',opts:['Altruism','Sublimation','Reaction Formation','Compensation'],correct:2,r:'Exaggerated opposite of real feeling + visible tension revealing truth = Reaction Formation.'},
+  {q:'A soldier develops paralysis of his dominant arm before deployment. Full neurological workup is normal. This is:',opts:['Somatization','Malingering','Conversion','Dissociation'],correct:2,r:'Specific neurological symptom + identifiable stressor + normal workup = Conversion.'},
+  {q:'A trauma survivor says: "I watched it happen from above — like it was happening to someone else." This is:',opts:['Repression','Denial','Fantasy','Dissociation'],correct:3,r:'Depersonalization — detachment from sense of self during trauma = Dissociation.'},
+  {q:'A student who struggles in math becomes a nationally ranked chess player and avoids all math-related conversations. This is:',opts:['Sublimation','Compensation','Identification','Rationalization'],correct:1,r:'Excelling in a different area to offset a perceived weakness = Compensation.'},
+  {q:'After a harsh thought about her mother, a woman immediately calls to say she is wonderful. She calls every time she has the thought. This is:',opts:['Reaction Formation','Undoing','Altruism','Suppression'],correct:1,r:'Specific ritualistic action to symbolically neutralize a specific guilty thought = Undoing.'},
+  {q:'A terminally ill patient jokes warmly about his prognosis while completing advance directives and staying compliant with treatment. The humor here is:',opts:['Denial as humor','Minimization','Maladaptive — needs intervention','An adaptive mature defense'],correct:3,r:'Humor + full engagement with reality = mature, adaptive coping. Humor does not replace reality-engagement here.'},
+  {q:'A BPD patient calls one nurse "perfect and compassionate" on Monday and "incompetent and cruel" on Tuesday with no clear reason. This is:',opts:['Displacement','Projection','Splitting','Regression'],correct:2,r:'Sudden complete polar reversal in perception of a specific person = Splitting.'},
+  {q:'"It\'s not that big a deal — people deal with this all the time. I just need to make small adjustments." The diagnosis clearly warrants major treatment. This is:',opts:['Denial','Rationalization','Minimization','Suppression'],correct:2,r:'Acknowledges the condition exists but dramatically reduces its perceived importance = Minimization.'},
+  {q:'A cancer survivor dedicates 20 hours/week to supporting newly diagnosed patients and reports finding deep meaning in it. This is:',opts:['Sublimation','Compensation','Altruism','Reaction Formation'],correct:2,r:'Personal pain channeled into genuine service to others in the same situation = Altruism.'},
+  {q:'Which statement is TRUE about suppression?',opts:['It is unconscious','It is the only conscious defense mechanism','It is more serious than repression','It permanently buries the memory'],correct:1,r:'Suppression is the ONLY conscious defense mechanism. All others are unconscious.'},
+  {q:'A patient agrees to every treatment recommendation verbally but consistently "forgets" appointments and medications. This is:',opts:['Denial','Regression','Passive Aggression','Suppression'],correct:2,r:'Apparent compliance with covert behavior that sabotages outcomes = Passive Aggression.'},
+  {q:'Which of these represents the KEY difference between projection and displacement?',opts:['Projection involves a safe target; Displacement involves a dangerous one','Displacement involves redirecting feeling; Projection involves attributing feeling to someone else as their own','Projection is conscious; Displacement is unconscious','They are essentially the same mechanism'],correct:1,r:'Displacement = still owns the feeling, wrong target. Projection = no longer owns the feeling — attributes it to someone else as THEIR feeling.'},
+  {q:'A patient with strong aggressive impulses takes up competitive fencing and channels those feelings into matches. No violent incidents. This is:',opts:['Displacement','Compensation','Sublimation','Reaction Formation'],correct:2,r:'Unacceptable impulse (aggression) → socially valued, constructive competitive activity = Sublimation.'},
+  {q:'A child develops sudden mutism the day before she must face a difficult situation at school. Normal speech exam. This is:',opts:['Selective mutism disorder requiring psychiatric consult','Conversion — unconscious neurological symptom connected to identified stressor','Malingering — child is faking to avoid school','Regression — returning to pre-speech developmental stage'],correct:1,r:'Specific neurological symptom + identifiable stressor + normal exam = Conversion. It is involuntary and real to the child.'},
+  {q:'A nursing student tells herself: "That exam is not until Thursday — I\'m going to focus on my patient right now and study tonight." This is:',opts:['Repression','Suppression','Denial','Intellectualization'],correct:1,r:'Conscious, deliberate decision to temporarily set aside a thought = Suppression. She plans to return to it.'},
+  {q:'Which is the correct description of reaction formation?',opts:['Expressing an acceptable version of an unacceptable impulse through work or art','Expressing the exact opposite of what one actually feels — often with disproportionate intensity','Attributing one\'s own feelings to another person','Using logic to create emotional distance from a situation'],correct:1,r:'Reaction Formation = expressing the polar opposite of the real feeling, typically with exaggerated intensity that sometimes reveals the underlying truth.'},
+  {q:'A hospitalized adult begins demanding total care, sucking his thumb, and refusing all decisions. His wife says this behavior is "completely new since he was admitted." This is:',opts:['Dependency disorder','Denial of illness severity','Regression','Conversion'],correct:2,r:'NEW + stress-triggered + previously higher functioning = Regression. Not dependency (longstanding).'},
+  {q:'A nurse who often favors certain colleagues accuses her manager of consistently playing favorites. Observers note the nurse herself favors people. This is:',opts:['Displacement','Projection','Rationalization','Splitting'],correct:1,r:'Attributing her own behavior (favoritism) to her manager as the manager\'s trait = Projection.'},
+  {q:'"Most adaptive defense mechanism" questions on NCLEX will almost always select which type?',opts:['Primitive mechanisms (Denial, Regression)','Neurotic mechanisms (Projection, Displacement)','Mature mechanisms (Sublimation, Humor, Altruism)','Any mechanism that involves channeling'],correct:2,r:'Mature mechanisms — Sublimation, Humor, Altruism — are always the most adaptive options. NCLEX consistently favors these in "most adaptive" questions.'},
+  {q:'A person who suffered a traumatic event watches themselves from outside their body. They remember the event but describe it as "happening to someone else." This is:',opts:['Repression — memory buried unconsciously','Denial — rejecting the experience','Dissociation — detachment from sense of self','Conversion — event expressed as physical symptom'],correct:2,r:'"Watching from outside myself" = depersonalization = Dissociation. In Repression, the memory is forgotten. In Dissociation, it is remembered but experienced from outside the self.'},
+  {q:'Which option BEST distinguishes Conversion from Somatization?',opts:['Conversion has a neurological symptom; Somatization has cardiac symptoms','Conversion = specific neurological symptom + identifiable stressor + acute onset; Somatization = multiple diffuse symptoms + chronic + no single trigger','Somatization is unconscious; Conversion is deliberate','They are the same mechanism with different names'],correct:1,r:'Conversion: specific, neurological, acute, linked to a stressor. Somatization: multiple, diffuse, chronic, no single trigger. These are critically different mechanisms.'},
+  {q:'After an argument with her partner, a woman becomes extremely charitable toward him the next morning — cooking elaborate meals, buying gifts, and apologizing far beyond what the fight warranted. This is:',opts:['Altruism — genuinely helping to heal the relationship','Undoing — ritualistic behavior to cancel the psychological impact of the argument','Reaction Formation — expressing love as the opposite of the anger','Sublimation — channeling anger into cooking and gift-giving'],correct:1,r:'Specific corrective behavior (the elaborate making-up) performed to symbolically neutralize a specific guilt-producing event (the argument) = Undoing. The excessive, ritualistic quality makes it Undoing, not simply apologizing.'},
+  {q:'A nursing student who failed boards tells classmates: "I never really wanted to take the NCLEX this attempt anyway — I was planning to wait until I studied more." There is no evidence she planned to delay. This is:',opts:['Suppression','Denial','Rationalization','Minimization'],correct:2,r:'"Sour grapes" rationalization — reframing a failed outcome as something that wasn\'t wanted anyway, after the fact. She acknowledges the failure (no denial) and provides a logical-sounding revision of her intentions.'},
+  {q:'Which nursing response is MOST therapeutic for a patient in the acute phase of denial after receiving a serious diagnosis?',opts:['"I understand this is hard, but it is important you understand the reality of your diagnosis."','"I can hear this is a lot. What has today been like for you?"','"Many patients respond this way. Let me explain your diagnosis again so you understand it better."','"Your family is worried about you, and they need you to hear this information."'],correct:1,r:'In the acute phase of denial, direct reality-confrontation strengthens resistance. The most therapeutic response acknowledges the emotional experience and opens space for the patient to lead. "What has today been like for you?" invites without forcing.'},
+  {q:'A college athlete who struggles academically dedicates extraordinary effort to her sport — training 6 hours daily and pursuing national competition. She avoids academic conversations and describes herself primarily as "an athlete." This is:',opts:['Sublimation — channeling academic frustration into athletics','Compensation — excelling in athletics to offset perceived academic weakness','Regression — retreating to a simpler identity under academic pressure','Rationalization — justifying poor grades by excelling in sports'],correct:1,r:'Identified weakness (academics) + exceptional achievement in different domain (athletics) + avoiding the area of weakness = Compensation. Sublimation would require an UNACCEPTABLE IMPULSE being channeled — not a response to a weakness.'},
+  {q:'Which statement about defense mechanisms is ACCURATE?',opts:['All defense mechanisms are maladaptive and should be eliminated','Suppression and Repression are both unconscious processes','The same defense mechanism can be adaptive or maladaptive depending on context','Mature defenses are always more healthy than neurotic defenses in all situations'],correct:2,r:'Context determines whether a defense is adaptive or maladaptive. Denial in the first hours of a devastating diagnosis = adaptive. Denial 6 months later preventing treatment = maladaptive. Context always matters for NCLEX interpretation.'}
+];
+
+// ═══════════════════════════════════
+// RAPID REVIEW DATA
+// ═══════════════════════════════════
+const RR_DATA = [
+  {emoji:'🚫',name:'Denial',category:'Primitive',hallmark:'Complete rejection of reality — no acknowledgment',danger:'Prevents life-saving treatment when chronic',nclex:'Patient denies diagnosis despite clear evidence',diff:'vs. Minimization: denial = zero acknowledgment; minimization acknowledges but shrinks'},
+  {emoji:'🔒',name:'Repression',category:'Neurotic',hallmark:'Unconscious memory burial — unaware of the gap',danger:'Unprocessed trauma drives behavior from below awareness',nclex:'Cannot recall confirmed traumatic event',diff:'vs. Suppression: Repression = unconscious; Suppression = conscious choice'},
+  {emoji:'🤐',name:'Suppression',category:'Neurotic (Conscious)',hallmark:'"I\'ll deal with it later" — deliberate postponement',danger:'Adaptive short-term; can prevent processing if chronic',nclex:'"I\'ve decided not to think about that until after work"',diff:'Only CONSCIOUS defense. All others are unconscious.'},
+  {emoji:'📽️',name:'Projection',category:'Neurotic',hallmark:'Attributes own unacceptable feelings to someone else',danger:'Damages relationships; prevents self-awareness',nclex:'Patient accuses staff of anger/hostility — patient appears hostile',diff:'vs. Displacement: Projection = feeling belongs to other person; Displacement = still owned, wrong target'},
+  {emoji:'🎯',name:'Displacement',category:'Neurotic',hallmark:'Same feeling, safer/different target',danger:'Can harm innocent people; maintains original source unaddressed',nclex:'Anger at boss → yells at partner or pet at home',diff:'vs. Projection: person still OWNS feeling; vs. Sublimation: outlet may be harmful, not constructive'},
+  {emoji:'🍼',name:'Regression',category:'Primitive',hallmark:'NEW childlike behavior triggered by stress',danger:'Impairs adult functioning; may delay treatment',nclex:'"Completely unlike him" — new behavior since admission/stressor',diff:'vs. Dependency: Regression = NEW + stress-triggered; Dependency = longstanding'},
+  {emoji:'🧮',name:'Rationalization',category:'Neurotic',hallmark:'Logical excuse for own behavior',danger:'Prevents insight; justifies harmful behaviors',nclex:'Patient provides plausible reason for non-adherence',diff:'vs. Intellectualization: Rationalization justifies BEHAVIOR; Intellectualization avoids FEELING a situation'},
+  {emoji:'🔁',name:'Reaction Formation',category:'Neurotic',hallmark:'Expresses opposite of real feeling — often exaggerated',danger:'Sustains unacknowledged feelings; visible tension is clue',nclex:'Exaggerated warmth toward resented person; disproportionate positivity',diff:'vs. Projection: RF expresses opposite in self; Projection places feeling onto someone else'},
+  {emoji:'🎨',name:'Sublimation',category:'Mature',hallmark:'Impulse → constructive, valued activity',danger:'Minimal — most adaptive option',nclex:'"Most adaptive?" → Sublimation is almost always correct',diff:'vs. Displacement: Sublimation outlet = constructive/valued; Displacement outlet may be harmful'},
+  {emoji:'🦯',name:'Conversion',category:'Neurotic',hallmark:'Specific neurological symptom + stressor + normal workup',danger:'Medical causes must be excluded; NOT malingering',nclex:'Paralysis/blindness/mutism after identifiable emotional stressor',diff:'vs. Somatization: Conversion = specific/acute/triggered; vs. Malingering: Conversion = unconscious'},
+  {emoji:'🌫️',name:'Dissociation',category:'Neurotic',hallmark:'Detachment from self/identity/reality',danger:'May impair daily functioning; trauma-related',nclex:'"Watching myself from outside" — trauma survivor context',diff:'vs. Repression: Dissociation = break in SELF; Repression = specific content buried'},
+  {emoji:'🏆',name:'Compensation',category:'Neurotic',hallmark:'Excel in X to offset perceived weakness in Y',danger:'May avoid addressing the actual weakness',nclex:'Specific weakness + exceptional achievement in different domain',diff:'vs. Sublimation: Compensation responds to WEAKNESS; Sublimation channels IMPULSE'},
+  {emoji:'↩️',name:'Undoing',category:'Neurotic',hallmark:'Ritualistic action to symbolically cancel guilty thought/act',danger:'OCD-related patterns; does not resolve underlying conflict',nclex:'Excessive apology/gifts disproportionate to the offense — immediately after specific event',diff:'vs. Reaction Formation: Undoing = EPISODIC response to specific event; RF = CONTINUOUS pattern'},
+  {emoji:'🔭',name:'Intellectualization',category:'Neurotic',hallmark:'Clinical analysis avoids emotional experience',danger:'Blocks emotional processing; may delay grief',nclex:'Discussing personal tragedy in detached, clinical language — no visible emotion',diff:'vs. Rationalization: Intellectualization avoids FEELING; Rationalization justifies BEHAVIOR'},
+  {emoji:'⚡',name:'Splitting',category:'Primitive',hallmark:'All-good or all-bad — sudden complete reversals',danger:'Disrupts treatment team; associated with BPD',nclex:'"Best nurse ever" → "incompetent" overnight — same person, no clear reason',diff:'vs. Moodiness: Splitting = reversal in PERCEPTION of specific person; Moodiness = shift in own mood'},
+  {emoji:'📉',name:'Minimization',category:'Neurotic',hallmark:'Acknowledges but shrinks the problem',danger:'Prevents adequate treatment engagement',nclex:'"Yes, but it\'s not that serious" — acknowledges condition, reduces severity',diff:'vs. Denial: Minimization acknowledges existence; Denial = zero acknowledgment'},
+  {emoji:'😄',name:'Humor',category:'Mature',hallmark:'Acknowledges reality + lightens it — coexists with engagement',danger:'Minimal when adaptive; watch for denial disguised as humor',nclex:'Terminal patient jokes AND stays compliant AND plans for death = adaptive',diff:'vs. Denial: Humor acknowledges reality; Denial rejects it. Key = is the person also engaging with reality?'},
+  {emoji:'🤝',name:'Altruism',category:'Mature',hallmark:'Personal pain → genuine service to others in same situation',danger:'Minimal — mature and adaptive',nclex:'"Most adaptive?" with helping others after personal suffering = Altruism',diff:'vs. Sublimation: Altruism channels PAIN/GRIEF; Sublimation channels UNACCEPTABLE IMPULSES'}
+];
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let practiceState = {idx:0, score:0, total:PRACTICE_Q.length, answered:false};
+let quizState = {idx:0, score:0, total:QUIZ_Q.length, answered:false, shuffled:[]};
+let caseState = {correct:0, answered:0};
+
+// ═══════════════════════════════════
+// NAV
+// ═══════════════════════════════════
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════
+// ACCORDION
+// ═══════════════════════════════════
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ═══════════════════════════════════
+// SIMULATOR
+// ═══════════════════════════════════
+function renderSim() {
+  const c = document.getElementById('simContent');
+  c.innerHTML = SIM_DATA.map((sim, si) => `
+    <div class="sim-wrap">
+      <div class="card-title" style="margin-bottom:12px;">${sim.title}</div>
+      <div class="sim-base">${sim.base}</div>
+      <div class="sim-instruction">👆 Click each version to see how one changed detail changes the defense mechanism:</div>
+      <div class="sim-variants" id="sv-${si}">
+        ${sim.variants.map((v, vi) => `
+          <div class="sim-variant" onclick="pickVariant(${si},${vi})">
+            <div class="sim-clue-label">Changed Clue: ${v.clue}</div>
+            <div class="sim-variant-text">"${v.text}"</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="sim-result" id="sr-${si}"></div>
+    </div>
+  `).join('');
+}
+
+function pickVariant(si, vi) {
+  const sim = SIM_DATA[si];
+  const v = sim.variants[vi];
+  document.querySelectorAll(`#sv-${si} .sim-variant`).forEach((el, i) => {
+    el.classList.toggle('selected', i === vi);
+  });
+  const r = document.getElementById(`sr-${si}`);
+  r.innerHTML = `
+    <div class="sim-dm-name" style="color:${v.color}">🎯 ${v.dm}</div>
+    <div class="hl hl-amber mb8"><div class="hl-title">The Clue That Changed Everything</div><em>${v.clue}</em></div>
+    <div class="hl hl-purple"><div class="hl-title">Why This Detail Makes It ${v.dm}</div>${v.why}</div>
+  `;
+  r.classList.add('shown');
+}
+
+// ═══════════════════════════════════
+// PRACTICE QUIZ
+// ═══════════════════════════════════
+function renderPractice() {
+  const c = document.getElementById('practiceContainer');
+  if (practiceState.idx >= PRACTICE_Q.length) {
+    c.innerHTML = `
+      <div class="score-screen">
+        <div class="big-num">${practiceState.score}/${practiceState.total}</div>
+        <div class="score-sub">NCLEX Practice Complete!</div>
+        <div class="badges-row">
+          <div class="badge">${practiceState.score >= practiceState.total * 0.85 ? '🏆 Expert Level' : practiceState.score >= practiceState.total * 0.7 ? '📘 Solid Progress' : '🔄 Keep Practicing'}</div>
+        </div>
+        <button class="retry-btn" onclick="practiceState={idx:0,score:0,total:PRACTICE_Q.length,answered:false};updateScores();renderPractice()">🔄 Try Again</button>
+      </div>`;
+    return;
+  }
+  practiceState.answered = false;
+  const q = PRACTICE_Q[practiceState.idx];
+  const pct = (practiceState.idx / practiceState.total) * 100;
+  c.innerHTML = `
+    <div class="q-prog-bar"><div class="q-prog-fill" style="width:${pct}%"></div></div>
+    <div class="q-label">Question ${practiceState.idx + 1} of ${practiceState.total}</div>
+    ${q.scenario ? `<div class="q-scenario">${q.scenario}</div>` : ''}
+    <div class="q-text">${q.q}</div>
+    <div class="ans-grid" id="pAnswers">
+      ${q.opts.map((opt, i) => `
+        <div class="ans-opt" id="pa-${i}" onclick="checkPractice(${i})">
+          <div class="ans-letter">${String.fromCharCode(65+i)}</div>
+          <span>${opt}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="fb-box" id="pFeedback"></div>
+    <div class="q-nav-row" id="pNav" style="display:none;">
+      <button class="btn btn-primary" onclick="nextPractice()">Next Question →</button>
+    </div>
+  `;
+}
+
+function checkPractice(chosen) {
+  if (practiceState.answered) return;
+  practiceState.answered = true;
+  const q = PRACTICE_Q[practiceState.idx];
+  const correct = chosen === q.correct;
+  if (correct) practiceState.score++;
+  document.querySelectorAll('[id^="pa-"]').forEach((el, i) => {
+    el.classList.add('locked');
+    if (i === q.correct) {
+      if (chosen === q.correct && i === chosen) el.classList.add('correct');
+      else el.classList.add('show-correct');
+    }
+    if (i === chosen && i !== q.correct) el.classList.add('wrong');
+    if (i === chosen && i === q.correct) { el.classList.remove('show-correct'); el.classList.add('correct'); }
+  });
+  const fb = document.getElementById('pFeedback');
+  fb.className = `fb-box shown ${correct ? 'fb-correct' : 'fb-wrong'}`;
+  fb.innerHTML = `
+    <div class="fb-title">${correct ? '✅ Correct!' : `❌ Incorrect — Answer: ${q.opts[q.correct]}`}</div>
+    ${q.clue ? `<strong>🔑 Key Clue:</strong> ${q.clue}<br><br>` : ''}
+    <strong>Rationale:</strong> ${q.rationale}
+    ${q.trap ? `<br><br><strong>⚠️ NCLEX Trap:</strong> ${q.trap}` : ''}
+  `;
+  document.getElementById('pNav').style.display = 'flex';
+  updateScores();
+}
+
+function nextPractice() {
+  practiceState.idx++;
+  renderPractice();
+}
+
+// ═══════════════════════════════════
+// QUICK QUIZ
+// ═══════════════════════════════════
+function initQuiz() {
+  const indices = QUIZ_Q.map((_, i) => i);
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  quizState = {idx:0, score:0, total:QUIZ_Q.length, answered:false, shuffled:indices};
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const c = document.getElementById('quizContainer');
+  if (quizState.idx >= quizState.total) {
+    const pct = Math.round((quizState.score / quizState.total) * 100);
+    c.innerHTML = `
+      <div class="score-screen">
+        <div class="big-num">${quizState.score}/${quizState.total}</div>
+        <div class="score-sub">${pct}% — ${pct >= 85 ? 'Outstanding Mastery! 🎉' : pct >= 70 ? 'Good Solid Work! 📘' : 'Keep Practicing! 💪'}</div>
+        <div class="badges-row">
+          ${pct >= 85 ? '<div class="badge">🏆 Defense Mechanism Expert</div>' : ''}
+          ${pct >= 70 && pct < 85 ? '<div class="badge">📘 Strong Foundation</div>' : ''}
+          ${pct < 70 ? '<div class="badge" style="border-color:var(--blue-m);color:var(--blue);">🔄 Review & Retry</div>' : ''}
+        </div>
+        <button class="retry-btn" onclick="initQuiz()">🔀 Shuffle &amp; Retry</button>
+      </div>`;
+    return;
+  }
+  quizState.answered = false;
+  const qIdx = quizState.shuffled[quizState.idx];
+  const q = QUIZ_Q[qIdx];
+  const pct = (quizState.idx / quizState.total) * 100;
+  c.innerHTML = `
+    <div class="q-prog-bar"><div class="q-prog-fill" style="width:${pct}%"></div></div>
+    <div class="q-label">Question ${quizState.idx + 1} of ${quizState.total}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="ans-grid" id="qAnswers">
+      ${q.opts.map((opt, i) => `
+        <div class="ans-opt" id="qa-${i}" onclick="checkQuiz(${i},${qIdx})">
+          <div class="ans-letter">${String.fromCharCode(65+i)}</div>
+          <span>${opt}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="fb-box" id="qFeedback"></div>
+    <div class="q-nav-row" id="qNav" style="display:none;">
+      <button class="btn btn-primary" onclick="nextQuiz()">Next Question →</button>
+    </div>
+  `;
+}
+
+function checkQuiz(chosen, qIdx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = QUIZ_Q[qIdx];
+  const correct = chosen === q.correct;
+  if (correct) quizState.score++;
+  document.querySelectorAll('[id^="qa-"]').forEach((el, i) => {
+    el.classList.add('locked');
+    if (i === q.correct) {
+      if (chosen === q.correct && i === chosen) el.classList.add('correct');
+      else el.classList.add('show-correct');
+    }
+    if (i === chosen && i !== q.correct) el.classList.add('wrong');
+    if (i === chosen && i === q.correct) { el.classList.remove('show-correct'); el.classList.add('correct'); }
+  });
+  const fb = document.getElementById('qFeedback');
+  fb.className = `fb-box shown ${correct ? 'fb-correct' : 'fb-wrong'}`;
+  fb.innerHTML = `<div class="fb-title">${correct ? '✅ Correct!' : `❌ Incorrect — Answer: ${q.opts[q.correct]}`}</div>${q.r}`;
+  document.getElementById('qNav').style.display = 'flex';
+  updateScores();
+}
+
+function nextQuiz() {
+  quizState.idx++;
+  renderQuiz();
+}
+
+// ═══════════════════════════════════
+// CASES
+// ═══════════════════════════════════
+function renderCases() {
+  const c = document.getElementById('caseContainer');
+  c.innerHTML = CASES.map(cas => `
+    <div class="case-card">
+      <div class="case-hdr">
+        <div class="case-num">Case ${cas.num}</div>
+        <div class="case-setting-badge">${cas.setting}</div>
+        <div class="case-dm-badge">Defense: ${cas.dm}</div>
+      </div>
+      <div class="case-body">
+        <div class="patient-block">
+          <div class="patient-label">Patient</div>
+          <div class="patient-text"><strong>${cas.patient}</strong><br>${cas.bg}</div>
+        </div>
+        <div class="quote-block"><div class="quote-text">${cas.quote}</div></div>
+        <div class="case-q">${cas.q}</div>
+        <div class="ans-grid" id="case-ans-${cas.num}">
+          ${cas.opts.map((opt, i) => `
+            <div class="ans-opt" id="copt-${cas.num}-${i}" onclick="checkCase(${cas.num},${i})">
+              <div class="ans-letter">${String.fromCharCode(65+i)}</div>
+              <span>${opt}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="fb-box" id="case-fb-${cas.num}"></div>
+        <button class="case-reveal-btn" id="case-reveal-${cas.num}" onclick="toggleCaseAnalysis(${cas.num})" style="display:none;margin-top:14px;">📖 View Full Clinical Analysis</button>
+        <div class="case-analysis" id="case-analysis-${cas.num}">
+          <div class="hl hl-green mt8"><div class="hl-title">What the Nurse Should Do</div>${cas.nurseShould}</div>
+          <div class="hl hl-coral mt8"><div class="hl-title">What the Nurse Should Avoid</div>${cas.nurseAvoid}</div>
+          <div class="hl hl-blue mt8"><div class="hl-title">Therapeutic Response Example</div>${cas.therapeutic}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkCase(num, chosen) {
+  const cas = CASES.find(c => c.num === num);
+  document.querySelectorAll(`[id^="copt-${num}-"]`).forEach((el, i) => {
+    el.classList.add('locked');
+    if (i === cas.correct) {
+      if (chosen === cas.correct && i === chosen) el.classList.add('correct');
+      else el.classList.add('show-correct');
+    }
+    if (i === chosen && i !== cas.correct) el.classList.add('wrong');
+    if (i === chosen && i === cas.correct) { el.classList.remove('show-correct'); el.classList.add('correct'); }
+  });
+  const correct = chosen === cas.correct;
+  if (correct) caseState.correct++;
+  caseState.answered++;
+  const fb = document.getElementById(`case-fb-${num}`);
+  fb.className = `fb-box shown ${correct ? 'fb-correct' : 'fb-wrong'}`;
+  fb.innerHTML = `<div class="fb-title">${correct ? '✅ Correct!' : `❌ Incorrect — Best answer: ${cas.opts[cas.correct]}`}</div>${cas.rationale}`;
+  document.getElementById(`case-reveal-${num}`).style.display = 'block';
+  updateScores();
+}
+
+function toggleCaseAnalysis(num) {
+  const a = document.getElementById(`case-analysis-${num}`);
+  const btn = document.getElementById(`case-reveal-${num}`);
+  const isShown = a.classList.contains('shown');
+  a.classList.toggle('shown', !isShown);
+  btn.textContent = isShown ? '📖 View Full Clinical Analysis' : '▲ Hide Analysis';
+}
+
+// ═══════════════════════════════════
+// MEMORY TRICKS
+// ═══════════════════════════════════
+function renderMnemonics() {
+  const g = document.getElementById('mnemoGrid');
+  g.innerHTML = MNEMONICS.map((m, i) => `
+    <div class="mnemo-card">
+      <div style="font-size:28px;margin-bottom:8px;">${m.emoji}</div>
+      <div class="mnemo-dm">${m.dm}</div>
+      <div style="font-size:12.5px;color:var(--ink3);">${m.note.substring(0, 60)}…</div>
+      <button class="mnemo-reveal-btn" onclick="toggleMnemo(${i})">🧩 Reveal Memory Trick</button>
+      <div class="mnemo-content" id="mnemo-${i}">
+        <div class="mnemo-word">${m.word}</div>
+        ${m.lines.map(l => `<div style="padding:2px 0;font-size:13px;">• ${l}</div>`).join('')}
+        <div style="margin-top:10px;padding:10px;background:white;border-radius:var(--rs);font-size:13px;color:var(--navy);border-left:3px solid var(--amber);">${m.note}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMnemo(i) {
+  const el = document.getElementById(`mnemo-${i}`);
+  const btn = el.previousElementSibling;
+  const isShown = el.classList.contains('shown');
+  el.classList.toggle('shown', !isShown);
+  btn.textContent = isShown ? '🧩 Reveal Memory Trick' : '▲ Hide Trick';
+}
+
+// ═══════════════════════════════════
+// RAPID REVIEW
+// ═══════════════════════════════════
+function renderRR() {
+  document.getElementById('rrGrid').innerHTML = RR_DATA.map(r => `
+    <div class="rr-card">
+      <div class="rr-head">
+        <div class="rr-emoji">${r.emoji}</div>
+        <div>
+          <div class="rr-name">${r.name}</div>
+          <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:${r.category==='Mature'?'var(--green-l)':r.category==='Primitive'?'var(--coral-l)':'var(--amber-l)'};color:${r.category==='Mature'?'var(--green)':r.category==='Primitive'?'var(--coral)':'var(--amber)'};font-weight:700;">${r.category}</span>
+        </div>
+      </div>
+      <div class="rr-rows">
+        <div class="rr-row"><span class="rr-lbl">Hallmark</span><span class="rr-val">${r.hallmark}</span></div>
+        <div class="rr-row"><span class="rr-lbl">Danger</span><span class="rr-val">${r.danger}</span></div>
+        <div class="rr-row"><span class="rr-lbl">NCLEX Clue</span><span class="rr-val">${r.nclex}</span></div>
+        <div class="rr-row"><span class="rr-lbl">Key Diff</span><span class="rr-val">${r.diff}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════
+// SCORE TRACKER
+// ═══════════════════════════════════
+function updateScores() {
+  document.getElementById('practiceScoreDisplay').textContent = `${practiceState.score}/${practiceState.total}`;
+  document.getElementById('quizScoreDisplay').textContent = `${quizState.score}/${quizState.total}`;
+  document.getElementById('caseScoreDisplay').textContent = `${caseState.correct}/${caseState.answered}`;
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderSim();
+  renderPractice();
+  renderCases();
+  renderMnemonics();
+  initQuiz();
+  renderRR();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.case-analysis.shown').forEach(el => el.classList.remove('shown'));
+    }
+  });
+});
+</script>
+</body>
+</html>
